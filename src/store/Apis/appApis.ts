@@ -1,8 +1,11 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+import { createApi } from '@reduxjs/toolkit/query/react';
+
+import { baseQueryWithReauth } from './baseQuery';
 
 export const appApi = createApi({
   reducerPath: 'api',
-  baseQuery: fetchBaseQuery({ baseUrl: '/' }), // the base url is not used in the app but it is required by the createApi function
+  // REST API client: bearer token, envelope unwrapping, token refresh.
+  baseQuery: baseQueryWithReauth,
   tagTypes: [
     // notes
     'active-notes',
