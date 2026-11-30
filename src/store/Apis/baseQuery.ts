@@ -6,7 +6,7 @@ import type {
   FetchBaseQueryError,
 } from '@reduxjs/toolkit/query';
 
-import { saveLogout } from '@/modules/auth/data/local/authSlice';
+import { saveLogout } from '@/store/slices/auth.slice';
 
 import { showNotification } from '../ui-slice/ui-slice';
 

@@ -1,4 +1,4 @@
-import type { User } from '@/libs/types/User-temp';
+import type { User } from '@/libs/types/user.types';
 
 import type { MutationRequestParams } from '@/store/Apis/appApis.interfaces';
 

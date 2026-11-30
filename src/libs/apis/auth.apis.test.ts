@@ -9,10 +9,10 @@ import {
   setAccessToken,
   store,
 } from '@/store';
-import { saveLogout } from '@/modules/auth/data/local/authSlice';
+import { saveLogout } from '@/store/slices/auth.slice';
 
-import { authApi } from './authApis';
-import type { AuthResponseDto } from './authApis.interfaces';
+import { authApi } from './auth.apis';
+import type { AuthResponseDto } from '@/libs/types/auth.types';
 
 const userDto = {
   id: '665f1c2e8b3e4a0012345678',

@@ -1,7 +1,7 @@
 import React, { Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 
-import { useInitAppAuth } from '@/modules/auth/data/remote';
+import { useInitAppAuth } from '@/libs/apis/auth.apis';
 import {
   useGetActiveNotesQuery,
   useGetTrashNotesQuery,
@@ -26,9 +26,7 @@ const PublicHomePage = React.lazy(
 const UserProfile = React.lazy(
   () => import('./modules/profile/presentation/pages/UserProfile')
 );
-const UserAuthPage = React.lazy(
-  () => import('./modules/auth/presentation/pages/UserAuth/UserAuth')
-);
+const UserAuthPage = React.lazy(() => import('./modules/auth/user-auth'));
 const NotesPage = React.lazy(
   () => import('./modules/notes/presentation/pages/NotesPage')
 );

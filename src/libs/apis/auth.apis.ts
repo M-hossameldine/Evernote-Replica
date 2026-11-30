@@ -13,7 +13,7 @@ import {
 } from '@/store';
 import type { AppDispatch } from '@/store/store';
 
-import { selectIsLoggedIn } from '../local/authSlice';
+import { selectIsLoggedIn } from '@/store/slices/auth.slice';
 import type {
   AuthRequestResult,
   AuthResponseDto,
@@ -21,9 +21,12 @@ import type {
   LogoutRequestParams,
   RegisterRequestParams,
   RestoreSessionResult,
-} from './authApis.interfaces';
-import { mapAuthResponse } from './authApis.mapping';
-import { endSession, startSession } from './authSession';
+} from '@/libs/types/auth.types';
+import {
+  mapAuthResponse,
+  endSession,
+  startSession,
+} from '@/libs/utils/auth.utils';
 
 /** The app base query (`baseQueryWithReauth`); `queryFn` gets it bound. */
 type ApiBaseQuery = BaseQueryFn<

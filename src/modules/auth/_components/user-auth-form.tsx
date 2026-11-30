@@ -3,16 +3,13 @@ import { Link, useNavigate, useMatch } from 'react-router-dom';
 import { Field, Form, Formik } from 'formik';
 import type { FormikHelpers } from 'formik';
 
-import {
-  useRegisterMutation,
-  useLoginMutation,
-} from '@/modules/auth/data/remote/authApis';
+import { useRegisterMutation, useLoginMutation } from '@/libs/apis/auth.apis';
 
 import {
   isEmailAlreadyUsedError,
   loginValidationSchema,
   registerValidationSchema,
-} from '@/modules/auth/presentation/helpers/validations';
+} from '@/modules/auth/_helpers/validations';
 import { getFieldErrors } from '@/store/Apis/apiErrors';
 import type { ApiError } from '@/store/Apis/appApis.interfaces';
 

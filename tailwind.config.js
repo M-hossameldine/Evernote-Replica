@@ -19,7 +19,9 @@ module.exports = {
         'even-2': '0 0 4px 2px rgba(0, 0, 0, 0.2)',
         'even-3': '0 0 14px 1px rgba(0, 0, 0, 0.2)',
       },
-      backgroundImage: {},
+      backgroundImage: {
+        'auth-bg': "url('./modules/auth/_assets/images/auth-bg.png')",
+      },
       spacing: {
         '1/10': '10%',
         '1//20': '5%',

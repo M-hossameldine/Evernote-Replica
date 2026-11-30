@@ -3,10 +3,16 @@ import type { PayloadAction } from '@reduxjs/toolkit';
 
 import type { RootState } from '@/store';
 
-import type {
-  AuthSliceState,
-  SaveLoginActionPayload,
-} from './authSlice.interfaces';
+import type { User } from '@/libs/types/user.types';
+
+export type AuthSliceState = {
+  user: User | null;
+  isLoggedIn: boolean;
+};
+
+export type SaveLoginActionPayload = {
+  user: User | null;
+};
 
 const initialState: AuthSliceState = {
   user: null,

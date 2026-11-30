@@ -5,7 +5,7 @@ import {
 import type { AnyAction } from '@reduxjs/toolkit';
 
 import { getErrorMessage } from '@/constants/errors';
-import { saveLogout } from '@/modules/auth/data/local/authSlice';
+import { saveLogout } from '@/store/slices/auth.slice';
 
 import { appApi } from './Apis/appApis';
 import type { ApiError } from './Apis/appApis.interfaces';
