@@ -1,7 +1,7 @@
-import { useTrashNotes } from '~modules/notes/presentation/hooks';
-import { NoteEditor } from '~modules/notes/presentation/components/NoteEditor/NoteEditor';
-import NoteEditorSidebar from '~modules/notes/presentation/components/NoteEditor/NoteEditorSidebar/NoteEditorSidebar';
-import { EmptyStateIcon } from '~components/EmptyState';
+import { useTrashNotes } from '@/modules/notes/presentation/hooks';
+import { NoteEditor } from '@/modules/notes/presentation/components/NoteEditor/NoteEditor';
+import NoteEditorSidebar from '@/modules/notes/presentation/components/NoteEditor/NoteEditorSidebar/NoteEditorSidebar';
+import { EmptyStateIcon } from '@/components/EmptyState';
 
 import { FaTrash } from 'react-icons/fa';
 

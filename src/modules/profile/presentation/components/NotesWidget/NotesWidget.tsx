@@ -1,19 +1,19 @@
 import { v4 as uuid } from 'uuid';
 import { Link, useNavigate } from 'react-router-dom';
 
-import { useActiveNotes, useAddNote } from '~modules/notes/presentation/hooks';
+import { useActiveNotes, useAddNote } from '@/modules/notes/presentation/hooks';
 
-import Card from '~components/Cards/Card';
-import DropdownMenu from '~components/DropdownMenu';
-import { type SubmenuFunctionItemProps } from '~components/DropdownMenu/SubmenuFunctionItem';
-import { AddNoteWrapper } from '~modules/notes/presentation/components/AddNoteWrapper';
-import { NoteItem } from '~modules/notes/presentation/components/NoteItem/NoteItem';
-import { AddNoteScreenLoading } from '~modules/notes/presentation/components/AddNoteWrapper/AddNoteScreenLoading';
+import Card from '@/components/Cards/Card';
+import DropdownMenu from '@/components/DropdownMenu';
+import { type SubmenuFunctionItemProps } from '@/components/DropdownMenu/SubmenuFunctionItem';
+import { AddNoteWrapper } from '@/modules/notes/presentation/components/AddNoteWrapper';
+import { NoteItem } from '@/modules/notes/presentation/components/NoteItem/NoteItem';
+import { AddNoteScreenLoading } from '@/modules/notes/presentation/components/AddNoteWrapper/AddNoteScreenLoading';
 
 import { MdPostAdd } from 'react-icons/md';
 import { IoIosArrowForward, IoIosMore } from 'react-icons/io';
 
-import { NotesRouteVariants } from '~constants';
+import { NotesRouteVariants } from '@/constants';
 
 type NotesWidgetProps = { className?: string };
 

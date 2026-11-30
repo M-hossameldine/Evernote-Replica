@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 
-import { useUpdateNoteMutation } from '~modules/notes/data/remote';
-import type { NoteContent } from '~modules/notes/domain/interfaces';
+import { useUpdateNoteMutation } from '@/modules/notes/data/remote';
+import type { NoteContent } from '@/modules/notes/domain/interfaces';
 
 export const AUTOSAVE_DELAY_MS = 1000;
 

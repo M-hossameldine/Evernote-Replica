@@ -1,5 +1,5 @@
-import { setAccessToken } from '~store/Apis';
-import type { AppDispatch } from '~store/store';
+import { setAccessToken } from '@/store/Apis';
+import type { AppDispatch } from '@/store/store';
 
 import { saveLogin, saveLogout } from '../local/authSlice';
 import type { AuthResponseDto } from './authApis.interfaces';

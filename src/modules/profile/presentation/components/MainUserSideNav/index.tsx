@@ -1,10 +1,10 @@
 import { v4 as uuid } from 'uuid';
 
-import { useAppSelector } from '~store';
-import { selectUser } from '~modules/auth/data/local/authSlice';
-import { useLogoutMutation } from '~modules/auth/data/remote/authApis';
+import { useAppSelector } from '@/store';
+import { selectUser } from '@/modules/auth/data/local/authSlice';
+import { useLogoutMutation } from '@/modules/auth/data/remote/authApis';
 
-import DropdownMenu from '~components/DropdownMenu';
+import DropdownMenu from '@/components/DropdownMenu';
 import { AddNewNoteTab } from './AddNewNoteTab';
 import { SideNavTabs } from './SideNavTabs';
 

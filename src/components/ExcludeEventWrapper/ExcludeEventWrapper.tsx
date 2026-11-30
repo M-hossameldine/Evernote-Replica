@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 
-import { useOutsideClickListener } from '~hooks';
+import { useOutsideClickListener } from '@/hooks';
 
 type ExcludeEventWrapperProps = {
   children?: React.ReactNode;

@@ -7,7 +7,7 @@ import {
   selectNotification,
   useAppDispatch,
   useAppSelector,
-} from '~store';
+} from '@/store';
 
 import { MdError } from 'react-icons/md';
 import { IoMdClose } from 'react-icons/io';

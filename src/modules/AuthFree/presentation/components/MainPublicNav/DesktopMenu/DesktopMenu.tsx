@@ -1,16 +1,16 @@
 import { Link } from 'react-router-dom';
 
-import { GhostLink } from '~components/Links';
+import { GhostLink } from '@/components/Links';
 
 import { FaBars } from 'react-icons/fa';
-import { HorizontalLogo } from '~assets';
+import { HorizontalLogo } from '@/assets';
 
-import { AuthMode } from '~constants/AppEnums/AuthEnums';
+import { AuthMode } from '@/constants/AppEnums/AuthEnums';
 
 import {
   CommonRouteVariants,
   AuthRouteVariants,
-} from '~constants/routeVariants';
+} from '@/constants/routeVariants';
 
 type Props = { onShowMenu: () => void };
 

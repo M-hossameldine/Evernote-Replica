@@ -6,24 +6,24 @@ import type { FormikHelpers } from 'formik';
 import {
   useRegisterMutation,
   useLoginMutation,
-} from '~modules/auth/data/remote/authApis';
+} from '@/modules/auth/data/remote/authApis';
 
 import {
   isEmailAlreadyUsedError,
   loginValidationSchema,
   registerValidationSchema,
-} from '~modules/auth/presentation/helpers/validations';
-import { getFieldErrors } from '~store/Apis/apiErrors';
-import type { ApiError } from '~store/Apis/appApis.interfaces';
+} from '@/modules/auth/presentation/helpers/validations';
+import { getFieldErrors } from '@/store/Apis/apiErrors';
+import type { ApiError } from '@/store/Apis/appApis.interfaces';
 
-import { TextLink } from '~components/Links';
-import { DefaultSpinner } from '~components/Loading';
+import { TextLink } from '@/components/Links';
+import { DefaultSpinner } from '@/components/Loading';
 
-import { VerticalLogo } from '~assets';
+import { VerticalLogo } from '@/assets';
 
-import { AuthMode } from '~constants/AppEnums/AuthEnums';
-import { getErrorMessage } from '~constants/errors';
-import { CommonRouteVariants, AuthRouteVariants } from '~constants';
+import { AuthMode } from '@/constants/AppEnums/AuthEnums';
+import { getErrorMessage } from '@/constants/errors';
+import { CommonRouteVariants, AuthRouteVariants } from '@/constants';
 
 interface FormValuesInterface {
   name: string;

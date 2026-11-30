@@ -4,9 +4,9 @@ import {
   useMoveNoteToTrashMutation,
   useRestoreNoteMutation,
   useDeleteNotePermanentlyMutation,
-} from '~modules/notes/data/remote';
+} from '@/modules/notes/data/remote';
 
-import ExcludeEventWrapper from '~components/ExcludeEventWrapper';
+import ExcludeEventWrapper from '@/components/ExcludeEventWrapper';
 import NoteActionsDropdownItem from './NoteActionsDropdownItem';
 
 import { IoIosMore } from 'react-icons/io';

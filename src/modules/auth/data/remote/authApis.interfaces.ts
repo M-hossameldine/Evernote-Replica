@@ -1,6 +1,6 @@
-import type { User } from '~modules/auth/domain/models';
+import type { User } from '@/modules/auth/domain/models';
 
-import type { MutationRequestParams } from '~store/Apis/appApis.interfaces';
+import type { MutationRequestParams } from '@/store/Apis/appApis.interfaces';
 
 // * Backend DTOs (shapes returned by the REST API)
 export type UserDto = {

@@ -2,7 +2,7 @@ import classes from './NoteItem.module.css';
 
 import { Link, useParams } from 'react-router-dom';
 
-import type { Note } from '~modules/notes/domain/interfaces';
+import type { Note } from '@/modules/notes/domain/interfaces';
 
 type PropsType = {
   note: Note;

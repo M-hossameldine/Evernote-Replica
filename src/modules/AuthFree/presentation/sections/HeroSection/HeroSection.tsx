@@ -1,6 +1,6 @@
 import { v4 as uuid } from 'uuid';
 
-import { ContainedLink, TextLink } from '~components/Links';
+import { ContainedLink, TextLink } from '@/components/Links';
 
 import { StyledHeroSectionTitle } from './HeroSection.styled';
 

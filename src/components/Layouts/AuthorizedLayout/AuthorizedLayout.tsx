@@ -1,4 +1,4 @@
-import MainUserSideNav from '~modules/profile/presentation/components/MainUserSideNav';
+import MainUserSideNav from '@/modules/profile/presentation/components/MainUserSideNav';
 
 type AuthorizedLayoutProps = {
   children?: React.ReactNode;

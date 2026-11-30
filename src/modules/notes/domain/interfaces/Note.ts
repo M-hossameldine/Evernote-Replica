@@ -1,4 +1,4 @@
-import type { NoteStatus } from '~constants/AppEnums';
+import type { NoteStatus } from '@/constants/AppEnums';
 
 export type Note = {
   id: string;

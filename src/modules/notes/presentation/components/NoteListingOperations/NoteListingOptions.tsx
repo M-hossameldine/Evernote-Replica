@@ -4,7 +4,7 @@ import { BiFilterAlt } from 'react-icons/bi';
 import { BsSortDown } from 'react-icons/bs';
 import { MdViewList } from 'react-icons/md';
 
-import { NotesRouteVariants } from '~constants';
+import { NotesRouteVariants } from '@/constants';
 
 const NoteListingOptions: React.FC = () => {
   const isInTrashNotes = useMatch(NotesRouteVariants.trashNotes.route);

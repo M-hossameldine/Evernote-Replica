@@ -5,7 +5,7 @@ import { AUTOSAVE_DELAY_MS, useNoteAutosave } from './useNoteAutosave';
 
 const updateNote = vi.fn();
 
-vi.mock('~modules/notes/data/remote', () => ({
+vi.mock('@/modules/notes/data/remote', () => ({
   useUpdateNoteMutation: () => [updateNote],
 }));
 

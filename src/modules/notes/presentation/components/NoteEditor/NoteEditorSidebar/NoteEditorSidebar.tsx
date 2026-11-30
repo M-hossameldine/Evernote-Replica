@@ -1,11 +1,11 @@
-import { EmptyState } from '~components/EmptyState';
-import type { EmptyStateProps } from '~components/EmptyState';
+import { EmptyState } from '@/components/EmptyState';
+import type { EmptyStateProps } from '@/components/EmptyState';
 import NoteList from '../../NoteList/NoteList';
 import NoteEditorSidebarHeader, {
   type NoteEditorSidebarHeaderProps,
 } from '../NoteEditorSidebarHeader/NoteEditorSidebarHeader';
 
-import type { Note } from '~modules/notes/domain/interfaces';
+import type { Note } from '@/modules/notes/domain/interfaces';
 
 type NoteEditorSidebarProps = {
   notes: Note[];

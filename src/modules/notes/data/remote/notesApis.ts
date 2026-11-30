@@ -1,7 +1,7 @@
-import { appApi, createOnQueryStarted } from '~store';
-import type { ApiError } from '~store/Apis/appApis.interfaces';
-import type { AppDispatch, RootState } from '~store/store';
-import type { Note, NoteContent } from '~modules/notes/domain/interfaces';
+import { appApi, createOnQueryStarted } from '@/store';
+import type { ApiError } from '@/store/Apis/appApis.interfaces';
+import type { AppDispatch, RootState } from '@/store/store';
+import type { Note, NoteContent } from '@/modules/notes/domain/interfaces';
 
 import type {
   AddNoteRequestParams,

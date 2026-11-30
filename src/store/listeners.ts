@@ -4,8 +4,8 @@ import {
 } from '@reduxjs/toolkit';
 import type { AnyAction } from '@reduxjs/toolkit';
 
-import { getErrorMessage } from '~constants/errors';
-import { saveLogout } from '~modules/auth/data/local/authSlice';
+import { getErrorMessage } from '@/constants/errors';
+import { saveLogout } from '@/modules/auth/data/local/authSlice';
 
 import { appApi } from './Apis/appApis';
 import type { ApiError } from './Apis/appApis.interfaces';

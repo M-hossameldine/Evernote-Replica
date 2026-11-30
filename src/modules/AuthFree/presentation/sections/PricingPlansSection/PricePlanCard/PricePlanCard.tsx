@@ -1,10 +1,10 @@
-import type { PricePlanCardData } from '~modules/AuthFree/presentation/assets/StaticData';
+import type { PricePlanCardData } from '@/modules/AuthFree/presentation/assets/StaticData';
 import 'tw-elements';
 
 import { BiCheck } from 'react-icons/bi';
 import { IoIosArrowRoundBack, IoIosArrowRoundUp } from 'react-icons/io';
 
-import { ContainedLink } from '~components/Links';
+import { ContainedLink } from '@/components/Links';
 
 type PropsType = {
   cardData: PricePlanCardData;

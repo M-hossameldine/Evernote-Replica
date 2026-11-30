@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
 
-import ExcludeEventWrapper from '~components/ExcludeEventWrapper';
-import { GhostLink } from '~components/Links';
+import ExcludeEventWrapper from '@/components/ExcludeEventWrapper';
+import { GhostLink } from '@/components/Links';
 
-import { HorizontalLogo } from '~assets';
+import { HorizontalLogo } from '@/assets';
 import { GrClose } from 'react-icons/gr';
 
-import { AuthMode, CommonRouteVariants, AuthRouteVariants } from '~constants';
+import { AuthMode, CommonRouteVariants, AuthRouteVariants } from '@/constants';
 
 type PropsType = {
   onClose: () => void;

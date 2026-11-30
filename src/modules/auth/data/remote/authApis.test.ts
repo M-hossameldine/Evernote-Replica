@@ -8,8 +8,8 @@ import {
   getAccessToken,
   setAccessToken,
   store,
-} from '~store';
-import { saveLogout } from '~modules/auth/data/local/authSlice';
+} from '@/store';
+import { saveLogout } from '@/modules/auth/data/local/authSlice';
 
 import { authApi } from './authApis';
 import type { AuthResponseDto } from './authApis.interfaces';

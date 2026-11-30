@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 
-import { useAddNoteMutation } from '~modules/notes/data/remote';
-import { NotesRouteVariants } from '~constants';
+import { useAddNoteMutation } from '@/modules/notes/data/remote';
+import { NotesRouteVariants } from '@/constants';
 
 export const useAddNote = () => {
   const navigate = useNavigate();

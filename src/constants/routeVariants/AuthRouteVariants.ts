@@ -1,4 +1,4 @@
-import type { AuthMode } from '~constants/AppEnums';
+import type { AuthMode } from '@/constants/AppEnums';
 import type { NavigationRoute } from 'types/ui';
 
 export const AuthRouteVariants: Record<string, NavigationRoute> = {

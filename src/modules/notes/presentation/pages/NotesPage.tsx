@@ -1,14 +1,14 @@
 import { useMatch } from 'react-router-dom';
 
-import { useActiveNotes } from '~modules/notes/presentation/hooks';
-import { NoteEditor } from '~modules/notes/presentation/components/NoteEditor/NoteEditor';
-import NoteEditorSidebar from '~modules/notes/presentation/components/NoteEditor/NoteEditorSidebar/NoteEditorSidebar';
-import { EmptyStateIcon } from '~components/EmptyState';
+import { useActiveNotes } from '@/modules/notes/presentation/hooks';
+import { NoteEditor } from '@/modules/notes/presentation/components/NoteEditor/NoteEditor';
+import NoteEditorSidebar from '@/modules/notes/presentation/components/NoteEditor/NoteEditorSidebar/NoteEditorSidebar';
+import { EmptyStateIcon } from '@/components/EmptyState';
 
 import { IoIosPaper } from 'react-icons/io';
 import { GiNotebook } from 'react-icons/gi';
 
-import { NotesRouteVariants } from '~constants/routeVariants';
+import { NotesRouteVariants } from '@/constants/routeVariants';
 
 const NotesPage: React.FC = () => {
   const { notes } = useActiveNotes();

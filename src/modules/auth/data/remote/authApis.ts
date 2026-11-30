@@ -10,8 +10,8 @@ import {
   createOnQueryStarted,
   refreshSession,
   useAppSelector,
-} from '~store';
-import type { AppDispatch } from '~store/store';
+} from '@/store';
+import type { AppDispatch } from '@/store/store';
 
 import { selectIsLoggedIn } from '../local/authSlice';
 import type {

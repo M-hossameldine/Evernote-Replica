@@ -4,12 +4,12 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import {
   useActiveNotes,
   useTrashNotes,
-} from '~modules/notes/presentation/hooks';
+} from '@/modules/notes/presentation/hooks';
 
-import DropdownList from '~components/Dropdown';
+import DropdownList from '@/components/Dropdown';
 import SideNavTab from './SideNavTab';
 
-import { SidebarRoutesConfig } from '~constants';
+import { SidebarRoutesConfig } from '@/constants';
 
 export const SideNavTabs: React.FC = () => {
   const navigate = useNavigate();

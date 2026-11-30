@@ -2,7 +2,7 @@ import './TestimonialSection.css';
 
 import DefaultCarousel from './DefaultCarousel';
 import LogoCarousel from './LogoCarousel';
-import TestimonialCard from '~components/Cards/TestimonialCard';
+import TestimonialCard from '@/components/Cards/TestimonialCard';
 
 import { TestimonialCarouselData } from '../../assets/StaticData';
 

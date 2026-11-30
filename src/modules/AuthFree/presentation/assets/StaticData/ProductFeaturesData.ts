@@ -7,7 +7,7 @@ import {
   FeatureHitDeadlineImg,
   FeaturePaperlessImg,
   FeatureWebClippingIcon,
-} from '~assets';
+} from '@/assets';
 import { IoIosArrowForward } from 'react-icons/io';
 
 // Public Home - Feature Zigzag Section

@@ -1,8 +1,8 @@
 import {
   useGetActiveNotesQuery,
   useGetTrashNotesQuery,
-} from '~modules/notes/data/remote';
-import type { Note } from '~modules/notes/domain/interfaces';
+} from '@/modules/notes/data/remote';
+import type { Note } from '@/modules/notes/domain/interfaces';
 
 // Stable reference, so consumers don't re-render on every empty read.
 const NO_NOTES: Note[] = [];

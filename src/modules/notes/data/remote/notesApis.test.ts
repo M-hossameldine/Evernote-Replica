@@ -2,8 +2,8 @@
 // RTK passes the store's AbortSignal to fetch; Node rejects jsdom's signal.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { API_BASE_URL, store } from '~store';
-import type { Note } from '~modules/notes/domain/interfaces';
+import { API_BASE_URL, store } from '@/store';
+import type { Note } from '@/modules/notes/domain/interfaces';
 
 import { notesApi, patchCachedActiveNote } from './notesApis';
 

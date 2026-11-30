@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 
-import { showNotification, useAppDispatch } from '~store';
-import { patchCachedActiveNote } from '~modules/notes/data/remote';
+import { showNotification, useAppDispatch } from '@/store';
+import { patchCachedActiveNote } from '@/modules/notes/data/remote';
 import {
   useNoteAutosave,
   useNoteById,
-} from '~modules/notes/presentation/hooks';
+} from '@/modules/notes/presentation/hooks';
 
-import { AutoGrowingTextArea } from '~components/FormInputs';
+import { AutoGrowingTextArea } from '@/components/FormInputs';
 import { NoteEditorHeader } from './NoteEditorHeader/NoteEditorHeader';
 
-import type { Note } from '~modules/notes/domain/interfaces';
+import type { Note } from '@/modules/notes/domain/interfaces';
 
 /** Shows the note from the route (`:noteId`), editable unless it is trashed. */
 export const NoteEditor = () => {

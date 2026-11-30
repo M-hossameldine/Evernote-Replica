@@ -1,11 +1,11 @@
 import React, { Suspense } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 
-import { useInitAppAuth } from '~modules/auth/data/remote';
+import { useInitAppAuth } from '@/modules/auth/data/remote';
 import {
   useGetActiveNotesQuery,
   useGetTrashNotesQuery,
-} from '~modules/notes/data/remote';
+} from '@/modules/notes/data/remote';
 
 import { AuthorizedLayout, PublicLayout } from './components/Layouts';
 import Notification from './components/Notification';
@@ -15,7 +15,7 @@ import {
   CommonRouteVariants,
   AuthRouteVariants,
   NotesRouteVariants,
-} from '~constants/routeVariants';
+} from '@/constants/routeVariants';
 
 const PublicHomePage = React.lazy(
   () =>

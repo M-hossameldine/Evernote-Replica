@@ -5,19 +5,19 @@ import {
   PricingPlansSection,
   ProductFeaturesSection,
 } from '../../sections';
-import { TextLink } from '~components/Links';
+import { TextLink } from '@/components/Links';
 import SimpleFeatureBlock from '../../components/FeatureBlock';
 import { FeatureCarousel } from '../../components/FeatureCarousel';
 
 import { TaskHeroImg } from '../../assets/images';
 
-import { AuthMode } from '~constants/AppEnums/AuthEnums';
-import { AuthRouteVariants } from '~constants/routeVariants';
+import { AuthMode } from '@/constants/AppEnums/AuthEnums';
+import { AuthRouteVariants } from '@/constants/routeVariants';
 import { ProductValuesData } from '../../assets/StaticData';
 import {
   FEATURE_CAROUSEL_SETTINGS,
   TESTIMONIAL_CAROUSEL_SETTINGS,
-} from '~modules/AuthFree/presentation/constants/settings';
+} from '@/modules/AuthFree/presentation/constants/settings';
 
 import { IoIosArrowRoundForward } from 'react-icons/io';
 

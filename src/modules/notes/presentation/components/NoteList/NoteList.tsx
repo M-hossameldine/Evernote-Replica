@@ -1,8 +1,8 @@
 import { useMatch } from 'react-router-dom';
-import type { Note } from '~modules/notes/domain/interfaces';
+import type { Note } from '@/modules/notes/domain/interfaces';
 
 import NoteItem from '../NoteItem/NoteItem';
-import { NotesRouteVariants } from '~constants/routeVariants';
+import { NotesRouteVariants } from '@/constants/routeVariants';
 
 type PropsType = {
   notes: Note[];

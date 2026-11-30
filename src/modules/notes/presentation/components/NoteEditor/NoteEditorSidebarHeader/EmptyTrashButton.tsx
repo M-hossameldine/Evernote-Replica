@@ -1,4 +1,4 @@
-import { useEmptyTrashMutation } from '~modules/notes/data/remote';
+import { useEmptyTrashMutation } from '@/modules/notes/data/remote';
 
 const EmptyTrashButton: React.FC = () => {
   const [emptyTrash] = useEmptyTrashMutation();

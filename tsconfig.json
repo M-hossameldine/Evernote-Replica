@@ -2,24 +2,7 @@
   "compilerOptions": {
     "baseUrl": "./src",
     "paths": {
-      "~assets": ["./assets"],
-      "~assets/*": ["./assets/*"],
-      "~components/*": ["./components/*"],
-      "~components": ["./components"],
-      "~constants/*": ["./constants/*"],
-      "~constants": ["./constants"],
-      "~helpers/*": ["./helpers/*"],
-      "~helpers": ["./helpers"],
-      "~hooks/*": ["./hooks/*"],
-      "~hooks": ["./hooks"],
-      "~models/*": ["./models/*"],
-      "~models": ["./models"],
-      "~modules/*": ["./modules/*"],
-      "~modules": ["./modules"],
-      "~store/*": ["./store/*"],
-      "~store": ["./store"],
-      "~pages/*": ["./pages/*"],
-      "~pages": ["./pages"]
+      "@/*": ["./*"]
     },
     "target": "ESNext",
     "lib": ["dom", "dom.iterable", "esnext"],

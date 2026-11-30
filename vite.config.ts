@@ -20,17 +20,7 @@ const configuration: UserConfig = {
   root: '.',
   resolve: {
     alias: {
-      // '~': '/src',
-      '~components': path.resolve(__dirname, './src/components'),
-      '~assets/*': path.resolve(__dirname, './assets/*'),
-      '~components/*': path.resolve(__dirname, './components/*'),
-      '~constants/*': path.resolve(__dirname, './constants/*'),
-      '~helpers/*': path.resolve(__dirname, './helpers/*'),
-      '~hooks/*': path.resolve(__dirname, './hooks/*'),
-      '~models/*': path.resolve(__dirname, './models/*'),
-      '~modules/*': path.resolve(__dirname, './modules/*'),
-      '~store/*': path.resolve(__dirname, './store/*'),
-      '~pages/*': path.resolve(__dirname, './pages/*'),
+      '@': path.resolve(__dirname, './src'),
     },
   },
 };

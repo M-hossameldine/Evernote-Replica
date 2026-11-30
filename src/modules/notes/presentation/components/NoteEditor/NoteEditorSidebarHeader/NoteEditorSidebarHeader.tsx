@@ -4,9 +4,9 @@ import NoteListingOptions from '../../NoteListingOperations/NoteListingOptions';
 import EmptyTrashButton from './EmptyTrashButton';
 
 import type { IconType } from 'react-icons';
-import { NotesRouteVariants } from '~constants';
+import { NotesRouteVariants } from '@/constants';
 
-import type { Note } from '~modules/notes/domain/interfaces';
+import type { Note } from '@/modules/notes/domain/interfaces';
 
 export type NoteEditorSidebarHeaderProps = {
   notes: Note[];

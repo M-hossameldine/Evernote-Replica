@@ -4,7 +4,7 @@ import FooterColumn from './FooterColumn/FooterColumn';
 import FooterInfoRow from './FooterInfoRow/FooterInfoRow';
 
 import { FooterData } from '../../assets/StaticData';
-import { HorizontalLogo } from '~assets';
+import { HorizontalLogo } from '@/assets';
 
 type FooterProps = { className: string };
 

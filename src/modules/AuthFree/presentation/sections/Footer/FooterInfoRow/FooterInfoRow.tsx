@@ -1,8 +1,8 @@
 import { FooterLegalData } from '../../../assets/StaticData';
 
-import { ElephantLogoImg } from '~assets';
+import { ElephantLogoImg } from '@/assets';
 
-import { TextLink } from '~components/Links';
+import { TextLink } from '@/components/Links';
 
 import FooterSocialIcons from '../FooterSocialIcons/FooterSocialIcons';
 

@@ -1,6 +1,6 @@
 import { ProductFeaturesData } from '../../assets/StaticData';
 
-import RowCard from '~components/Cards/RowCard';
+import RowCard from '@/components/Cards/RowCard';
 
 interface ProductFeaturesSectionProps {
   className?: string;

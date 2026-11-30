@@ -1,8 +1,8 @@
 import { useMatch } from 'react-router-dom';
 
-import { MainPublicNav } from '~modules/AuthFree/presentation/components/MainPublicNav';
+import { MainPublicNav } from '@/modules/AuthFree/presentation/components/MainPublicNav';
 
-import { AuthRouteVariants } from '~constants/routeVariants';
+import { AuthRouteVariants } from '@/constants/routeVariants';
 
 type PublicLayoutProps = {
   children: React.ReactNode;

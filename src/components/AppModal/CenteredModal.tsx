@@ -1,6 +1,6 @@
 import 'tw-elements';
 
-import { VideoModalImg } from '~assets';
+import { VideoModalImg } from '@/assets';
 import { IoMdClose } from 'react-icons/io';
 
 interface CenteredModalProps {

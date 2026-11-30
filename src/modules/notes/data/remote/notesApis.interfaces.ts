@@ -1,5 +1,5 @@
-import type { Note, NoteContent } from '~modules/notes/domain/interfaces';
-import type { MutationRequestParams } from '~store/Apis/appApis.interfaces';
+import type { Note, NoteContent } from '@/modules/notes/domain/interfaces';
+import type { MutationRequestParams } from '@/store/Apis/appApis.interfaces';
 
 // * Backend DTO (shape returned by the REST API)
 export type NoteDto = {

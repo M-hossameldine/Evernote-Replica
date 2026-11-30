@@ -1,4 +1,4 @@
-import { ScreenLoading } from '~components/Loading';
+import { ScreenLoading } from '@/components/Loading';
 
 export const AddNoteScreenLoading = () => {
   return (

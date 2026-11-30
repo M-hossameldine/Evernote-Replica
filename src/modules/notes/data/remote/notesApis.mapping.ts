@@ -1,4 +1,4 @@
-import type { Note } from '~modules/notes/domain/interfaces';
+import type { Note } from '@/modules/notes/domain/interfaces';
 
 import type { NoteDto } from './notesApis.interfaces';
 

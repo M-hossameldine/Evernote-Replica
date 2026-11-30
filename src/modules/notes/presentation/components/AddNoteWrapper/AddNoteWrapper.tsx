@@ -1,4 +1,4 @@
-import { useAddNote } from '~modules/notes/presentation/hooks';
+import { useAddNote } from '@/modules/notes/presentation/hooks';
 
 import { AddNoteScreenLoading } from './AddNoteScreenLoading';
 
