@@ -1,4 +1,4 @@
-import type { User } from '@/modules/auth/domain/models';
+import type { User } from '@/libs/types/User-temp';
 
 export type AuthSliceState = {
   user: User | null;
