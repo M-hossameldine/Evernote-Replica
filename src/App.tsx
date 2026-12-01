@@ -5,7 +5,7 @@ import { useInitAppAuth } from '@/libs/apis/auth.apis';
 import {
   useGetActiveNotesQuery,
   useGetTrashNotesQuery,
-} from '@/modules/notes/data/remote';
+} from '@/libs/apis/notes.apis';
 
 import { AuthorizedLayout, PublicLayout } from './components/Layouts';
 import Notification from './components/Notification';
@@ -27,12 +27,10 @@ const UserProfile = React.lazy(
   () => import('./modules/profile/presentation/pages/UserProfile')
 );
 const UserAuthPage = React.lazy(() => import('./modules/auth/user-auth'));
-const NotesPage = React.lazy(
-  () => import('./modules/notes/presentation/pages/NotesPage')
-);
-const TrashPage = React.lazy(
-  () => import('./modules/notes/presentation/pages/TrashPage')
-);
+
+// Notes Pages
+const NotesPage = React.lazy(() => import('./modules/notes/active-notes'));
+const TrashPage = React.lazy(() => import('./modules/notes/trash-notes'));
 const DownloadPage = React.lazy(
   () => import('./modules/AuthFree/presentation/pages/DownloadPage')
 );

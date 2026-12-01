@@ -1,14 +1,15 @@
 import { v4 as uuid } from 'uuid';
 import { Link, useNavigate } from 'react-router-dom';
 
-import { useActiveNotes, useAddNote } from '@/modules/notes/presentation/hooks';
+import { useActiveNotes } from '@/modules/notes/_hooks/useNotes';
+import { useAddNote } from '@/modules/notes/_hooks/useAddNote';
 
 import Card from '@/components/Cards/Card';
 import DropdownMenu from '@/components/DropdownMenu';
 import { type SubmenuFunctionItemProps } from '@/components/DropdownMenu/SubmenuFunctionItem';
-import { AddNoteWrapper } from '@/modules/notes/presentation/components/AddNoteWrapper';
-import { NoteItem } from '@/modules/notes/presentation/components/NoteItem/NoteItem';
-import { AddNoteScreenLoading } from '@/modules/notes/presentation/components/AddNoteWrapper/AddNoteScreenLoading';
+import { AddNoteWrapper } from '@/modules/notes/_components/AddNoteWrapper/AddNoteWrapper';
+import { NoteItem } from '@/modules/notes/_components/NoteItem/NoteItem';
+import { AddNoteScreenLoading } from '@/modules/notes/_components/AddNoteWrapper/AddNoteScreenLoading';
 
 import { MdPostAdd } from 'react-icons/md';
 import { IoIosArrowForward, IoIosMore } from 'react-icons/io';

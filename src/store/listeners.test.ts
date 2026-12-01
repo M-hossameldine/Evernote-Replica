@@ -3,7 +3,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { saveLogin, saveLogout } from '@/store/slices/auth.slice';
-import { notesApi } from '@/modules/notes/data/remote';
+import { notesApi } from '@/libs/apis/notes.apis';
 
 import {
   REFRESH_PATH,

@@ -1,4 +1,4 @@
-import { AddNoteWrapper } from '@/modules/notes/presentation/components/AddNoteWrapper';
+import { AddNoteWrapper } from '@/modules/notes/_components/AddNoteWrapper/AddNoteWrapper';
 
 import { BsPlus } from 'react-icons/bs';
 

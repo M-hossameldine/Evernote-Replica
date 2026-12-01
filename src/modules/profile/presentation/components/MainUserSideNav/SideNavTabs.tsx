@@ -1,10 +1,7 @@
 import { useMemo, useCallback } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 
-import {
-  useActiveNotes,
-  useTrashNotes,
-} from '@/modules/notes/presentation/hooks';
+import { useActiveNotes, useTrashNotes } from '@/modules/notes/_hooks/useNotes';
 
 import DropdownList from '@/components/Dropdown';
 import SideNavTab from './SideNavTab';
