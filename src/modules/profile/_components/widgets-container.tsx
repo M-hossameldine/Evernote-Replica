@@ -1,4 +1,4 @@
-import { NotesWidget } from '../NotesWidget';
+import { NotesWidget } from './notes-widget';
 
 export const WidgetsContainer: React.FC = () => {
   return (

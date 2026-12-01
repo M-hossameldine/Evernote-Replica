@@ -21,6 +21,7 @@ module.exports = {
       },
       backgroundImage: {
         'auth-bg': "url('./modules/auth/_assets/images/auth-bg.png')",
+        'home-bg': "url('./modules/profile/_assets/images/home.jpg')",
       },
       spacing: {
         '1/10': '10%',

@@ -1,4 +1,4 @@
-import MainUserSideNav from '@/modules/profile/presentation/components/MainUserSideNav';
+import SideNavBar from '@/modules/profile/_components/side-navbar';
 
 type AuthorizedLayoutProps = {
   children?: React.ReactNode;
@@ -10,7 +10,7 @@ export const AuthorizedLayout = (props: AuthorizedLayoutProps) => {
 
   return (
     <main className={`${className} flex h-screen min-h-screen w-full`}>
-      <MainUserSideNav />
+      <SideNavBar />
 
       <div className="scrollbar-box w-full overflow-y-scroll bg-neutral-200">
         {props.children}

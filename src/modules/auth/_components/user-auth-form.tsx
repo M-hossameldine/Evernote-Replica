@@ -9,7 +9,7 @@ import {
   isEmailAlreadyUsedError,
   loginValidationSchema,
   registerValidationSchema,
-} from '@/modules/auth/_helpers/validations';
+} from '@/modules/auth/_utils/validations';
 import { getFieldErrors } from '@/store/Apis/apiErrors';
 import type { ApiError } from '@/store/Apis/appApis.interfaces';
 

@@ -23,9 +23,7 @@ const PublicHomePage = React.lazy(
       './modules/AuthFree/presentation/pages/PublicHomePage/PublicHomePage'
     )
 );
-const UserProfile = React.lazy(
-  () => import('./modules/profile/presentation/pages/UserProfile')
-);
+const UserProfile = React.lazy(() => import('./modules/profile/user-profile'));
 const UserAuthPage = React.lazy(() => import('./modules/auth/user-auth'));
 
 // Notes Pages

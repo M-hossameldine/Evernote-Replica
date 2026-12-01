@@ -4,7 +4,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { useActiveNotes, useTrashNotes } from '@/modules/notes/_hooks/useNotes';
 
 import DropdownList from '@/components/Dropdown';
-import SideNavTab from './SideNavTab';
+import SideNavTab from './side-nav-tab';
 
 import { SidebarRoutesConfig } from '@/constants';
 

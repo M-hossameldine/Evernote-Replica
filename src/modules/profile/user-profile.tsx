@@ -1,5 +1,5 @@
-import { HomePrivateHeader } from '../../components/HomePrivateHeader';
-import { WidgetsContainer } from '../../components/WidgetsContainer';
+import { HomePrivateHeader } from './_components/home-private-header';
+import { WidgetsContainer } from './_components/widgets-container';
 
 export const UserProfile = () => {
   return (

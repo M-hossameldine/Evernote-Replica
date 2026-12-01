@@ -1,5 +1,3 @@
-import { StyledHomePrivateHeader } from './HomePrivateHeader.styled';
-
 import { RiHomeGearFill } from 'react-icons/ri';
 
 export const HomePrivateHeader: React.FC = () => {
@@ -17,7 +15,7 @@ export const HomePrivateHeader: React.FC = () => {
   }
 
   return (
-    <StyledHomePrivateHeader className="h-[28rem] bg-cover bg-center bg-no-repeat px-6 py-4">
+    <header className="bg-home-bg h-[28rem] bg-cover bg-center bg-no-repeat px-6 py-4">
       <nav className="flex items-center justify-evenly gap-4 text-neutral-100">
         <p className="text-xl">Good {greeting}!</p>
         <small className="ml-auto uppercase"> {todayTimestamp}</small>
@@ -26,7 +24,7 @@ export const HomePrivateHeader: React.FC = () => {
           <span className="hidden text-sm md:block">Customize</span>
         </button>
       </nav>
-    </StyledHomePrivateHeader>
+    </header>
   );
 };
 

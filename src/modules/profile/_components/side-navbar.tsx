@@ -5,8 +5,8 @@ import { selectUser } from '@/store/slices/auth.slice';
 import { useLogoutMutation } from '@/libs/apis/auth.apis';
 
 import DropdownMenu from '@/components/DropdownMenu';
-import { AddNewNoteTab } from './AddNewNoteTab';
-import { SideNavTabs } from './SideNavTabs';
+import { AddNewNoteTab } from './add-new-note-tab';
+import { SideNavTabs } from './side-nav-tabs';
 
 import { IoIosArrowDown } from 'react-icons/io';
 import { FaUserCircle } from 'react-icons/fa';
