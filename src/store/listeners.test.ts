@@ -12,7 +12,7 @@ import {
   setAccessToken,
 } from './Apis';
 import { store } from './store';
-import { hideNotification } from './ui-slice/ui-slice';
+import { hideNotification } from './slices/ui.slice';
 
 const json = (status: number, body?: unknown) =>
   new Response(body === undefined ? null : JSON.stringify(body), {

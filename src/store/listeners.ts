@@ -11,7 +11,7 @@ import { appApi } from './Apis/appApis';
 import type { ApiError } from './Apis/appApis.interfaces';
 import { SESSION_ERROR_CODES } from './Apis/baseQuery';
 import { clearAccessToken } from './Apis/tokenStore';
-import { showNotification } from './ui-slice/ui-slice';
+import { showNotification } from './slices/ui.slice';
 
 export const listenerMiddleware = createListenerMiddleware();
 

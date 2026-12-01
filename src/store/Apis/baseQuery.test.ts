@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { saveLogout } from '@/store/slices/auth.slice';
 
 import { API_BASE_URL, REFRESH_PATH } from './apiConfig';
-import { showNotification } from '../ui-slice/ui-slice';
+import { showNotification } from '../slices/ui.slice';
 import {
   SESSION_EXPIRED_MESSAGE,
   baseQueryWithReauth,

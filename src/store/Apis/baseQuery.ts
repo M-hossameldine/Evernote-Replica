@@ -8,7 +8,7 @@ import type {
 
 import { saveLogout } from '@/store/slices/auth.slice';
 
-import { showNotification } from '../ui-slice/ui-slice';
+import { showNotification } from '../slices/ui.slice';
 
 import { API_BASE_URL, REFRESH_LOCK_NAME, REFRESH_PATH } from './apiConfig';
 import { ClientErrorCode } from './appApis.interfaces';
