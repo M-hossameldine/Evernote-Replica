@@ -1,8 +1,8 @@
 import { v4 as uuid } from 'uuid';
 import { Link, useNavigate } from 'react-router-dom';
 
-import { useActiveNotes } from '@/modules/notes/_hooks/useNotes';
-import { useAddNote } from '@/modules/notes/_hooks/useAddNote';
+import { useActiveNotes } from '@/modules/notes/_hooks/use-notes';
+import { useAddNote } from '@/modules/notes/_hooks/use-add-note';
 
 import Card from '@/components/Cards/Card';
 import DropdownMenu from '@/components/DropdownMenu';

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-export const useOutsideClickListener = (
+export const useOutsideClick = (
   ref: React.RefObject<HTMLElement>,
   domEvent: string,
   listenerHandler: () => void

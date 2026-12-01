@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 
-import { useOutsideClickListener } from '@/hooks';
+import { useOutsideClick } from '@/hooks/use-outside-click';
 
 type ExcludeEventWrapperProps = {
   children?: React.ReactNode;
@@ -13,7 +13,7 @@ const ExcludeEventWrapper = (
 ): React.ReactElement => {
   const wrapperRef = useRef<HTMLDivElement>(null);
 
-  useOutsideClickListener(wrapperRef, 'mousedown', props.listenerHandler);
+  useOutsideClick(wrapperRef, 'mousedown', props.listenerHandler);
 
   return (
     <div ref={wrapperRef} className={props.className}>

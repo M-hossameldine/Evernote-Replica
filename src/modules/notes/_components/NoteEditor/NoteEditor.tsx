@@ -3,8 +3,8 @@ import { useParams } from 'react-router-dom';
 
 import { showNotification, useAppDispatch } from '@/store';
 import { patchCachedActiveNote } from '@/libs/apis/notes.apis';
-import { useNoteAutosave } from '@/modules/notes/_hooks/useNoteAutosave';
-import { useNoteById } from '@/modules/notes/_hooks/useNotes';
+import { useNoteAutosave } from '@/modules/notes/_hooks/use-note-auto-save';
+import { useNoteById } from '@/modules/notes/_hooks/use-notes';
 
 import { AutoGrowingTextArea } from '@/components/FormInputs';
 import { NoteEditorHeader } from './NoteEditorHeader';

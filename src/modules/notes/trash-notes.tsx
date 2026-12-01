@@ -1,4 +1,4 @@
-import { useTrashNotes } from '@/modules/notes/_hooks/useNotes';
+import { useTrashNotes } from '@/modules/notes/_hooks/use-notes';
 import { NoteEditor } from '@/modules/notes/_components/NoteEditor/NoteEditor';
 import NoteEditorSidebar from '@/modules/notes/_components/NoteEditor/NoteEditorSidebar';
 import { EmptyStateIcon } from '@/components/EmptyState';

@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AUTOSAVE_DELAY_MS, useNoteAutosave } from './useNoteAutosave';
+import { AUTOSAVE_DELAY_MS, useNoteAutosave } from './use-note-auto-save';
 
 const updateNote = vi.fn();
 
