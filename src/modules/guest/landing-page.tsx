@@ -3,7 +3,7 @@ import { PricingPlans } from './_components/pricing-plans';
 import { ProductFeatures } from './_components/product-features';
 import { Footer } from './_components/footer-section';
 import { TestimonialSection } from './_components/testimonial-section';
-import { TextLink } from '@/components/Links';
+import { TextLink } from '@/components/shared/Links';
 import SimpleFeatureBlock from './_components/simple-feature-block';
 import { FeatureCarousel } from './_components/feature-carousel';
 

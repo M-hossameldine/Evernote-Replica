@@ -4,7 +4,7 @@ import Slider from 'react-slick';
 import 'slick-carousel/slick/slick-theme.css';
 import 'slick-carousel/slick/slick.css';
 
-import TestimonialCard from '@/components/Cards/TestimonialCard';
+import TestimonialCard from '@/components/shared/Cards/TestimonialCard';
 
 import { TestimonialCarouselData } from '../_constants/testimonial-carousel.consts';
 

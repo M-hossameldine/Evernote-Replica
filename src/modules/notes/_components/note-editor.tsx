@@ -6,7 +6,7 @@ import { patchCachedActiveNote } from '@/libs/apis/notes.apis';
 import { useNoteAutosave } from '@/modules/notes/_hooks/use-note-auto-save';
 import { useNoteById } from '@/modules/notes/_hooks/use-notes';
 
-import { AutoGrowingTextArea } from '@/components/FormInputs';
+import { AutoGrowingTextArea } from '@/components/shared/FormInputs';
 import { NoteEditorHeader } from './note-editor-header';
 
 import type { Note } from '@/libs/types/notes.types';

@@ -1,4 +1,4 @@
-import { TextLink } from '@/components/Links';
+import { TextLink } from '@/components/shared/Links';
 
 interface FooterColumnProps {
   title: string;

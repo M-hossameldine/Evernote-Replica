@@ -1,6 +1,6 @@
 import { useMatch } from 'react-router-dom';
 
-import { GuestNavbar } from '@/components/Layouts/_components/guest-navbar';
+import { GuestNavbar } from '@/components/shared/Layouts/_components/guest-navbar';
 
 import { AuthRouteVariants } from '@/constants/routeVariants';
 

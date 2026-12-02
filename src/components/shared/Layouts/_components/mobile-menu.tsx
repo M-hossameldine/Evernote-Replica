@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
-import ExcludeEventWrapper from '@/components/ExcludeEventWrapper';
-import { GhostLink } from '@/components/Links';
+import ExcludeEventWrapper from '@/components/shared/ExcludeEventWrapper';
+import { GhostLink } from '@/components/shared/Links';
 
 import { HorizontalLogo } from '@/assets';
 import { GrClose } from 'react-icons/gr';

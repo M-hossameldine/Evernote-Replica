@@ -1,12 +1,12 @@
-import { v4 as uuid } from 'uuid';
+import { useId } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { useActiveNotes } from '@/modules/notes/_hooks/use-notes';
 import { useAddNote } from '@/modules/notes/_hooks/use-add-note';
 
-import Card from '@/components/Cards/Card';
-import DropdownMenu from '@/components/DropdownMenu';
-import { type SubmenuFunctionItemProps } from '@/components/DropdownMenu/SubmenuFunctionItem';
+import Card from '@/components/shared/Cards/Card';
+import DropdownMenu from '@/components/shared/DropdownMenu';
+import { type SubmenuFunctionItemProps } from '@/components/shared/DropdownMenu/SubmenuFunctionItem';
 import { AddNoteWrapper } from '@/components/modules/notes/add-note-wrapper';
 import { NoteItem } from '@/components/modules/notes/note-item';
 import { AddNoteLoading } from '@/components/modules/notes/add-note-loading';
@@ -21,6 +21,7 @@ type NotesWidgetProps = { className?: string };
 export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
   const { notes } = useActiveNotes();
   const navigate = useNavigate();
+  const id = useId();
 
   const firstNote = notes?.length > 0 ? notes?.[0]?.id : 'empty';
 
@@ -28,14 +29,14 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
 
   const dropdownData: SubmenuFunctionItemProps[] = [
     {
-      id: uuid(),
+      id: `${id}-go-to-notes`,
       content: 'Go to notes',
       onClick: () => {
         navigate(NotesRouteVariants.activeNotes.pathname({ noteId: firstNote }));
       },
     },
     {
-      id: uuid(),
+      id: `${id}-create-note`,
       content: 'Create new note',
       onClick: () => {
         addNote();

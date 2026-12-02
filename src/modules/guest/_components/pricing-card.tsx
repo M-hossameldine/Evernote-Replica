@@ -3,7 +3,7 @@ import type { PricePlanCardData } from '@/modules/guest/_constants/price-plan.co
 import { BiCheck } from 'react-icons/bi';
 import { IoIosArrowRoundBack, IoIosArrowRoundUp } from 'react-icons/io';
 
-import { ContainedLink } from '@/components/Links';
+import { ContainedLink } from '@/components/shared/Links';
 
 type PricingPlanProps = {
   cardData: PricePlanCardData;

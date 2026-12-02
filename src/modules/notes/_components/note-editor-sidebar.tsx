@@ -1,5 +1,5 @@
-import { EmptyState } from '@/components/EmptyState';
-import type { EmptyStateProps } from '@/components/EmptyState';
+import { EmptyState } from '@/components/shared/EmptyState';
+import type { EmptyStateProps } from '@/components/shared/EmptyState';
 import NoteList from './note-list';
 import NoteEditorSidebarHeader, {
   type NoteEditorSidebarHeaderProps,

@@ -6,7 +6,7 @@ import {
   useDeleteNotePermanentlyMutation,
 } from '@/libs/apis/notes.apis';
 
-import ExcludeEventWrapper from '@/components/ExcludeEventWrapper';
+import ExcludeEventWrapper from '@/components/shared/ExcludeEventWrapper';
 import NoteActionsDropdownItem from './note-actions-dropdown-item';
 
 import { IoIosMore } from 'react-icons/io';

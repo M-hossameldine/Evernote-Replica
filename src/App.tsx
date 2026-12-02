@@ -1,4 +1,4 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 
 import { useInitAppAuth } from '@/libs/apis/auth.apis';
@@ -7,10 +7,11 @@ import {
   useGetTrashNotesQuery,
 } from '@/libs/apis/notes.apis';
 
-import { UserLayout } from './components/Layouts/user-layout';
-import { GuestLayout } from './components/Layouts/guest-layout';
-import Notification from './components/Notification';
-import { ScreenLoading } from './components/Loading';
+import { LazyLoadingProvider } from '@/components/providers/lazy-loading.provider';
+import { UserLayout } from '@/components/shared/Layouts/user-layout';
+import { GuestLayout } from '@/components/shared/Layouts/guest-layout';
+import Notification from '@/components/shared/Notification';
+import { ScreenLoading } from '@/components/shared/Loading';
 
 import {
   CommonRouteVariants,
@@ -48,7 +49,7 @@ function App() {
       {initialLoading ? (
         <ScreenLoading />
       ) : !isAuthorized ? (
-        <Suspense fallback={<ScreenLoading />}>
+        <LazyLoadingProvider>
           <Layout>
             <Routes>
               <Route
@@ -71,10 +72,10 @@ function App() {
               />
             </Routes>
           </Layout>
-        </Suspense>
+        </LazyLoadingProvider>
       ) : (
         <Layout>
-          <Suspense fallback={<ScreenLoading />}>
+          <LazyLoadingProvider>
             <Routes>
               <Route
                 path={CommonRouteVariants.userHomePage.route}
@@ -99,7 +100,7 @@ function App() {
                 }
               />
             </Routes>
-          </Suspense>
+          </LazyLoadingProvider>
         </Layout>
       )}
     </>

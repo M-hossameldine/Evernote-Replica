@@ -1,6 +1,6 @@
 import type { IconType } from 'react-icons';
 
-import { TextLink } from '@/components/Links';
+import { TextLink } from '@/components/shared/Links';
 
 interface RowCardProps {
   cardImg: { img: string; altText: string };

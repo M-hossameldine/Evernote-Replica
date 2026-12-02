@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-import { GhostLink } from '@/components/Links';
+import { GhostLink } from '@/components/shared/Links';
 
 import { FaBars } from 'react-icons/fa';
 import { HorizontalLogo } from '@/assets';

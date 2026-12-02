@@ -1,10 +1,10 @@
-import { v4 as uuid } from 'uuid';
+import { useId } from 'react';
 
 import { useAppSelector } from '@/store';
 import { selectUser } from '@/store/slices/auth.slice';
 import { useLogoutMutation } from '@/libs/apis/auth.apis';
 
-import DropdownMenu from '@/components/DropdownMenu';
+import DropdownMenu from '@/components/shared/DropdownMenu';
 import { AddNewNoteTab } from './add-new-note-tab';
 import { SideNavTabs } from './side-nav-tabs';
 
@@ -14,6 +14,7 @@ import { FaUserCircle } from 'react-icons/fa';
 const SideNavBar: React.FC = () => {
   const userInfo = useAppSelector(selectUser);
   const [logoutMutation] = useLogoutMutation();
+  const id = useId();
 
   return (
     <div
@@ -41,7 +42,7 @@ const SideNavBar: React.FC = () => {
           }}
           submenuItemsData={[
             {
-              id: uuid(),
+              id: `${id}-sign-out`,
               content: `Sign out ${userInfo?.email}`,
               onClick: () => {
                 logoutMutation({});

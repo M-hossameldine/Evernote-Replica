@@ -1,6 +1,6 @@
 import { ProductFeaturesData } from '../_constants/product-features.consts';
 
-import RowCard from '@/components/Cards/RowCard';
+import RowCard from '@/components/shared/Cards/RowCard';
 
 interface ProductFeaturesProps {
   className?: string;

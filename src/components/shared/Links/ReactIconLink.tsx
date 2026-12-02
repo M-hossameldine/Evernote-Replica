@@ -1,7 +1,7 @@
 import type { IconType } from 'react-icons';
 import { Link } from 'react-router-dom';
 
-import { ExternalLink } from '@/components/Links';
+import { ExternalLink } from '@/components/shared/Links';
 
 interface ReactIconLinkProps {
   Icon: IconType;

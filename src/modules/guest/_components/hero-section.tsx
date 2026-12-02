@@ -1,6 +1,6 @@
-import { v4 as uuid } from 'uuid';
+import { useId } from 'react';
 
-import { ContainedLink, TextLink } from '@/components/Links';
+import { ContainedLink, TextLink } from '@/components/shared/Links';
 
 interface HeroSectionProps {
   title: string;
@@ -21,6 +21,7 @@ interface HeroSectionProps {
 
 export const HeroSection = (props: HeroSectionProps): React.ReactElement => {
   const { title, description, className, primeBtn, secondaryBtns } = props;
+  const id = useId();
 
   return (
     <section
@@ -44,8 +45,8 @@ export const HeroSection = (props: HeroSectionProps): React.ReactElement => {
       {/* optional call to extra actions */}
       <ul className="flex flex-wrap justify-center gap-x-6 gap-y-2">
         {!!secondaryBtns &&
-          secondaryBtns.map(btn => (
-            <li key={uuid()}>
+          secondaryBtns.map((btn, index) => (
+            <li key={`${id}-${index}`}>
               <TextLink
                 text={btn.text}
                 route={btn.route}

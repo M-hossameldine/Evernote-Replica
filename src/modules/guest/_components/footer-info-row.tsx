@@ -2,7 +2,7 @@ import { FooterLegalData } from '../_constants/footer.consts';
 
 import { ElephantLogoImg } from '@/assets';
 
-import { TextLink } from '@/components/Links';
+import { TextLink } from '@/components/shared/Links';
 
 import FooterSocialIcons from './footer-social-icons';
 

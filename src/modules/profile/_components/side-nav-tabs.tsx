@@ -6,7 +6,7 @@ import {
   useTrashNotes,
 } from '@/modules/notes/_hooks/use-notes';
 
-import DropdownList from '@/components/Dropdown';
+import DropdownList from '@/components/shared/Dropdown';
 import SideNavTab from './side-nav-tab';
 
 import { SidebarRoutesConfig } from '@/constants';

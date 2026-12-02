@@ -1,6 +1,6 @@
 import { FooterSocialIconsData } from '../_constants/footer.consts';
 
-import { ReactIconLink } from '@/components/Links';
+import { ReactIconLink } from '@/components/shared/Links';
 
 export const FooterSocialIcons: React.FC = () => {
   return (
