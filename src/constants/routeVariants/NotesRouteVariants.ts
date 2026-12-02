@@ -1,5 +1,5 @@
 import { NoteStatus } from '../AppEnums';
-import type { NavigationRoute } from 'types/ui';
+import type { NavigationRoute } from '@/libs/types/ui.types';
 
 type NotesRouteVariantsProps = {
   noteId: string;

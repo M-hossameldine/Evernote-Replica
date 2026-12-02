@@ -5,7 +5,7 @@ import { AiFillHome } from 'react-icons/ai';
 import { FaTrash } from 'react-icons/fa';
 import { IoIosPaper } from 'react-icons/io';
 
-import type { NavTabRouteConfig } from 'types';
+import type { NavTabRouteConfig } from '@/libs/types/ui.types';
 
 type SidebarRoutesConfigProps = {
   firstNoteId: string;

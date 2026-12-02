@@ -1,4 +1,4 @@
-import type { NavigationRoute } from 'types/ui';
+import type { NavigationRoute } from '@/libs/types/ui.types';
 
 export const CommonRouteVariants: Record<string, NavigationRoute> = {
   publicHomePage: {

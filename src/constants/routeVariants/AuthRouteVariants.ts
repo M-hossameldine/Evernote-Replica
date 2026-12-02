@@ -1,5 +1,5 @@
 import { AuthMode } from '@/constants/AppEnums';
-import type { NavigationRoute } from 'types/ui';
+import type { NavigationRoute } from '@/libs/types/ui.types';
 
 type AuthRouteVariantsProps = {
   authMode: AuthMode;
