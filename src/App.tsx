@@ -7,7 +7,8 @@ import {
   useGetTrashNotesQuery,
 } from '@/libs/apis/notes.apis';
 
-import { AuthorizedLayout, PublicLayout } from './components/Layouts';
+import { UserLayout } from './components/Layouts/user-layout';
+import { GuestLayout } from './components/Layouts/guest-layout';
 import Notification from './components/Notification';
 import { ScreenLoading } from './components/Loading';
 
@@ -17,21 +18,14 @@ import {
   NotesRouteVariants,
 } from '@/constants/routeVariants';
 
-const PublicHomePage = React.lazy(
-  () =>
-    import(
-      './modules/AuthFree/presentation/pages/PublicHomePage/PublicHomePage'
-    )
-);
+const PublicHomePage = React.lazy(() => import('./modules/guest/landing-page'));
 const UserProfile = React.lazy(() => import('./modules/profile/user-profile'));
 const UserAuthPage = React.lazy(() => import('./modules/auth/user-auth'));
 
 // Notes Pages
 const NotesPage = React.lazy(() => import('./modules/notes/active-notes'));
 const TrashPage = React.lazy(() => import('./modules/notes/trash-notes'));
-const DownloadPage = React.lazy(
-  () => import('./modules/AuthFree/presentation/pages/DownloadPage')
-);
+const DownloadPage = React.lazy(() => import('./modules/guest/download-page'));
 
 function App() {
   const { isAuthorized, isLoading: isLoadingAuth } = useInitAppAuth();
@@ -45,7 +39,7 @@ function App() {
 
   const initialLoading = isLoadingAuth || isLoadingNotes || isLoadingTrashNotes;
 
-  const Layout = isAuthorized ? AuthorizedLayout : PublicLayout;
+  const Layout = isAuthorized ? UserLayout : GuestLayout;
 
   return (
     <>
