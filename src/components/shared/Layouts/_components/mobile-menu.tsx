@@ -6,7 +6,8 @@ import { GhostLink } from '@/components/shared/Links';
 import { HorizontalLogo } from '@/assets';
 import { GrClose } from 'react-icons/gr';
 
-import { AuthMode, CommonRouteVariants, AuthRouteVariants } from '@/constants';
+import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
+import { AuthMode } from '@/libs/consts/auth.consts';
 
 type PropsType = {
   onClose: () => void;
@@ -37,7 +38,7 @@ export const MobileMenu = (props: PropsType): React.ReactElement => {
         >
           <div className="mb-5 flex items-center justify-between md:mb-0">
             <Link
-              to={CommonRouteVariants.publicHomePage.pathname()}
+              to={ROUTING_CONFIGS.publicHomePage.pathname()}
               className="font-medium xs:hidden"
             >
               <img src={HorizontalLogo} alt="Evernote logo" />
@@ -51,7 +52,7 @@ export const MobileMenu = (props: PropsType): React.ReactElement => {
             <ul className="font-bold uppercase">
               <li className="border-b-[1px] border-neutral-100 py-4 text-sm text-neutral-700 hover:text-green-550">
                 <Link
-                  to={AuthRouteVariants.auth.pathname({
+                  to={ROUTING_CONFIGS.auth.pathname({
                     authMode: AuthMode.LOGIN,
                   })}
                   className="mr-5 font-bold text-neutral-700 hover:text-green-550"
@@ -71,7 +72,7 @@ export const MobileMenu = (props: PropsType): React.ReactElement => {
                     borderHoverClr: 'border-green-450',
                   }}
                   className="mx-auto mt-12 px-[5em] text-sm font-semibold"
-                  route={CommonRouteVariants.download.pathname()}
+                  route={ROUTING_CONFIGS.download.pathname()}
                   onClick={props.onClose}
                 />
               </li>

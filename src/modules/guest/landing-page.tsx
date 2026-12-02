@@ -9,8 +9,8 @@ import { FeatureCarousel } from './_components/feature-carousel';
 
 import TaskHeroImg from '@/modules/guest/_assets/images/task_hero_image@2x__en.png';
 
-import { AuthMode } from '@/constants/AppEnums/AuthEnums';
-import { AuthRouteVariants } from '@/constants/routeVariants';
+import { AuthMode } from '@/libs/consts/auth.consts';
+import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 import { ProductValuesData } from './_constants/product-values.consts';
 import {
   FEATURE_CAROUSEL_SETTINGS,
@@ -30,7 +30,7 @@ const PublicHomePage: React.FC = () => {
           className="mt-24"
           primeBtn={{
             text: 'Sign up for free',
-            route: AuthRouteVariants.auth.pathname({
+            route: ROUTING_CONFIGS.auth.pathname({
               authMode: AuthMode.REGISTER,
             }),
             className: 'text-lg px-[4.5em]',
@@ -38,7 +38,7 @@ const PublicHomePage: React.FC = () => {
           secondaryBtns={[
             {
               text: 'Already have an account? Log in',
-              route: AuthRouteVariants.auth.pathname({
+              route: ROUTING_CONFIGS.auth.pathname({
                 authMode: AuthMode.LOGIN,
               }),
               className:

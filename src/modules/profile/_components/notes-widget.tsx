@@ -14,7 +14,7 @@ import { AddNoteLoading } from '@/components/modules/notes/add-note-loading';
 import { MdPostAdd } from 'react-icons/md';
 import { IoIosArrowForward, IoIosMore } from 'react-icons/io';
 
-import { NotesRouteVariants } from '@/constants';
+import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 
 type NotesWidgetProps = { className?: string };
 
@@ -32,7 +32,7 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
       id: `${id}-go-to-notes`,
       content: 'Go to notes',
       onClick: () => {
-        navigate(NotesRouteVariants.activeNotes.pathname({ noteId: firstNote }));
+        navigate(ROUTING_CONFIGS.activeNotes.pathname({ noteId: firstNote }));
       },
     },
     {
@@ -52,7 +52,7 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
 
       <header className="flex items-center p-2">
         <Link
-          to={NotesRouteVariants.activeNotes.pathname({ noteId: firstNote })}
+          to={ROUTING_CONFIGS.activeNotes.pathname({ noteId: firstNote })}
           className="flex items-center rounded p-1 uppercase text-neutral-800 hover:bg-neutral-100"
         >
           Notes
@@ -88,7 +88,7 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
               <NoteItem
                 note={note}
                 className="p2"
-                route={NotesRouteVariants.homeNote.pathname({ noteId: note.id })}
+                route={ROUTING_CONFIGS.homeNote.pathname({ noteId: note.id })}
               />
             </li>
           ))}

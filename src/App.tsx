@@ -13,11 +13,7 @@ import { GuestLayout } from '@/components/shared/Layouts/guest-layout';
 import Notification from '@/components/shared/Notification';
 import { ScreenLoading } from '@/components/shared/Loading';
 
-import {
-  CommonRouteVariants,
-  AuthRouteVariants,
-  NotesRouteVariants,
-} from '@/constants/routeVariants';
+import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 
 const PublicHomePage = React.lazy(() => import('./modules/guest/landing-page'));
 const UserProfile = React.lazy(() => import('./modules/profile/user-profile'));
@@ -53,22 +49,20 @@ function App() {
           <Layout>
             <Routes>
               <Route
-                path={CommonRouteVariants.publicHomePage.route}
+                path={ROUTING_CONFIGS.publicHomePage.route}
                 element={<PublicHomePage />}
               />
               <Route
-                path={CommonRouteVariants.download.route}
+                path={ROUTING_CONFIGS.download.route}
                 element={<DownloadPage />}
               />
               <Route
-                path={AuthRouteVariants.auth.route}
+                path={ROUTING_CONFIGS.auth.route}
                 element={<UserAuthPage />}
               />
               <Route
                 path="*"
-                element={
-                  <Navigate to={CommonRouteVariants.publicHomePage.route} />
-                }
+                element={<Navigate to={ROUTING_CONFIGS.publicHomePage.route} />}
               />
             </Routes>
           </Layout>
@@ -78,26 +72,24 @@ function App() {
           <LazyLoadingProvider>
             <Routes>
               <Route
-                path={CommonRouteVariants.userHomePage.route}
+                path={ROUTING_CONFIGS.userHomePage.route}
                 element={<UserProfile />}
               />
               <Route
-                path={NotesRouteVariants.activeNotes.route}
+                path={ROUTING_CONFIGS.activeNotes.route}
                 element={<NotesPage />}
               />
               <Route
-                path={NotesRouteVariants.homeNote.route}
+                path={ROUTING_CONFIGS.homeNote.route}
                 element={<NotesPage />}
               />
               <Route
-                path={NotesRouteVariants.trashNotes.route}
+                path={ROUTING_CONFIGS.trashNotes.route}
                 element={<TrashPage />}
               />
               <Route
                 path="*"
-                element={
-                  <Navigate to={CommonRouteVariants.userHomePage.route} />
-                }
+                element={<Navigate to={ROUTING_CONFIGS.userHomePage.route} />}
               />
             </Routes>
           </LazyLoadingProvider>

@@ -4,7 +4,7 @@ import NoteListingOptions from './note-listing-options';
 import EmptyTrashButton from './empty-trash-button';
 
 import type { IconType } from 'react-icons';
-import { NotesRouteVariants } from '@/constants';
+import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 
 import type { Note } from '@/libs/types/notes.types';
 
@@ -19,7 +19,7 @@ export type NoteEditorSidebarHeaderProps = {
 const NoteEditorSidebarHeader = (
   props: NoteEditorSidebarHeaderProps
 ): React.ReactElement => {
-  const isInTrashNotes = useMatch(NotesRouteVariants.trashNotes.route);
+  const isInTrashNotes = useMatch(ROUTING_CONFIGS.trashNotes.route);
   const { notes, headerData } = props;
   const notesNumber = notes?.length;
 

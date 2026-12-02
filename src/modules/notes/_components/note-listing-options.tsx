@@ -4,10 +4,10 @@ import { BiFilterAlt } from 'react-icons/bi';
 import { BsSortDown } from 'react-icons/bs';
 import { MdViewList } from 'react-icons/md';
 
-import { NotesRouteVariants } from '@/constants';
+import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 
 const NoteListingOptions: React.FC = () => {
-  const isInTrashNotes = useMatch(NotesRouteVariants.trashNotes.route);
+  const isInTrashNotes = useMatch(ROUTING_CONFIGS.trashNotes.route);
 
   return (
     <div className="flex gap-2">

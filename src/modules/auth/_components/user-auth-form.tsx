@@ -18,9 +18,9 @@ import { DefaultSpinner } from '@/components/shared/Loading';
 
 import { VerticalLogo } from '@/assets';
 
-import { AuthMode } from '@/constants/AppEnums/AuthEnums';
-import { getErrorMessage } from '@/constants/errors';
-import { CommonRouteVariants, AuthRouteVariants } from '@/constants';
+import { AuthMode } from '@/libs/consts/auth.consts';
+import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
+import { getErrorMessage } from '@/libs/consts/errors.consts';
 
 interface FormValuesInterface {
   name: string;
@@ -36,7 +36,7 @@ const inputClassName =
 export const UserAuthForm: React.FC = () => {
   const navigate = useNavigate();
   const loginRouteMatch = useMatch(
-    AuthRouteVariants.auth.pathname({ authMode: AuthMode.LOGIN })
+    ROUTING_CONFIGS.auth.pathname({ authMode: AuthMode.LOGIN })
   );
   const isLogin = !!loginRouteMatch;
 
@@ -59,7 +59,7 @@ export const UserAuthForm: React.FC = () => {
 
     const callbacks = {
       onSuccess: () => {
-        navigate(CommonRouteVariants.userHomePage.pathname());
+        navigate(ROUTING_CONFIGS.userHomePage.pathname());
       },
       onError: (error: ApiError) => {
         // Server-side validation errors go under their fields; anything
@@ -104,7 +104,7 @@ export const UserAuthForm: React.FC = () => {
         <Form className="relative z-10 mx-auto mt-10 h-screen w-full rounded-lg bg-white p-8 shadow-even-3 md:mt-0 md:h-auto md:w-[32rem]">
           <div className="mx-auto flex max-w-[20rem] flex-col">
             <Link
-              to={CommonRouteVariants.publicHomePage.pathname()}
+              to={ROUTING_CONFIGS.publicHomePage.pathname()}
               className="mx-auto max-w-[11rem]"
             >
               <img src={VerticalLogo} alt="Evernote Logo" />
@@ -237,7 +237,7 @@ export const UserAuthForm: React.FC = () => {
 
               <TextLink
                 text={isLogin ? 'Create account' : 'Sign in'}
-                route={AuthRouteVariants.auth.pathname({
+                route={ROUTING_CONFIGS.auth.pathname({
                   authMode: isLogin ? AuthMode.REGISTER : AuthMode.LOGIN,
                 })}
                 className="inline-flex text-base text-green-600"

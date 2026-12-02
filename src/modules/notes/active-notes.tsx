@@ -8,11 +8,11 @@ import { EmptyStateIcon } from '@/components/shared/EmptyState';
 import { IoIosPaper } from 'react-icons/io';
 import { GiNotebook } from 'react-icons/gi';
 
-import { NotesRouteVariants } from '@/constants/routeVariants';
+import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 
 const NotesPage: React.FC = () => {
   const { notes } = useActiveNotes();
-  const matchHomeNoteRoute = useMatch(NotesRouteVariants.homeNote.route);
+  const matchHomeNoteRoute = useMatch(ROUTING_CONFIGS.homeNote.route);
 
   return (
     <div className="flex">

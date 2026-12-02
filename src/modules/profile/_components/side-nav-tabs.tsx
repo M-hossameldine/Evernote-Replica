@@ -9,7 +9,7 @@ import {
 import DropdownList from '@/components/shared/Dropdown';
 import SideNavTab from './side-nav-tab';
 
-import { SidebarRoutesConfig } from '@/constants';
+import { SidebarConfigs } from '@/libs/consts/sidebar-configs.consts';
 
 export const SideNavTabs: React.FC = () => {
   const navigate = useNavigate();
@@ -28,7 +28,7 @@ export const SideNavTabs: React.FC = () => {
   );
 
   const sidebarRoutes = useMemo(() => {
-    return SidebarRoutesConfig({ firstNoteId, firstTrashNoteId });
+    return SidebarConfigs({ firstNoteId, firstTrashNoteId });
   }, [firstNoteId, firstTrashNoteId]);
 
   return (

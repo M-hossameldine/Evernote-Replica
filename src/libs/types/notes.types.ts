@@ -1,5 +1,5 @@
 import type { MutationRequestParams } from '@/store/Apis/appApis.interfaces';
-import type { NoteStatus } from '@/constants/AppEnums';
+import type { NoteStatus } from '@/libs/consts/notes.consts';
 
 export type Note = {
   id: string;

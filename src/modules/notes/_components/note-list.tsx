@@ -2,7 +2,7 @@ import { useMatch } from 'react-router-dom';
 import type { Note } from '@/libs/types/notes.types';
 
 import NoteItem from '../../../components/modules/notes/note-item';
-import { NotesRouteVariants } from '@/constants/routeVariants';
+import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 
 type PropsType = {
   notes: Note[];
@@ -10,7 +10,7 @@ type PropsType = {
 
 const NoteList = (props: PropsType): React.ReactElement => {
   const { notes } = props;
-  const isTrashNotes = useMatch(NotesRouteVariants.trashNotes.route);
+  const isTrashNotes = useMatch(ROUTING_CONFIGS.trashNotes.route);
 
   return (
     <div className="scrollbar-box overflow-scroll overflow-x-hidden">
@@ -21,8 +21,8 @@ const NoteList = (props: PropsType): React.ReactElement => {
             note={note}
             route={
               isTrashNotes
-                ? NotesRouteVariants.trashNotes.pathname({ noteId: note.id })
-                : NotesRouteVariants.activeNotes.pathname({ noteId: note.id })
+                ? ROUTING_CONFIGS.trashNotes.pathname({ noteId: note.id })
+                : ROUTING_CONFIGS.activeNotes.pathname({ noteId: note.id })
             }
           />
         ))}

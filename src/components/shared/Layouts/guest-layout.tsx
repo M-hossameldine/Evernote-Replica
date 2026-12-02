@@ -2,7 +2,7 @@ import { useMatch } from 'react-router-dom';
 
 import { GuestNavbar } from '@/components/shared/Layouts/_components/guest-navbar';
 
-import { AuthRouteVariants } from '@/constants/routeVariants';
+import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 
 type GuestLayoutProps = {
   children: React.ReactNode;
@@ -10,7 +10,7 @@ type GuestLayoutProps = {
 };
 
 export const GuestLayout = ({ children, className = '' }: GuestLayoutProps) => {
-  const match = useMatch(AuthRouteVariants.auth.route);
+  const match = useMatch(ROUTING_CONFIGS.auth.route);
   const isAuthPage = !!match;
 
   return (
