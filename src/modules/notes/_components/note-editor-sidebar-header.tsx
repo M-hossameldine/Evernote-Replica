@@ -1,7 +1,7 @@
 import { useMatch } from 'react-router-dom';
 
-import NoteListingOptions from '../NoteListingOperations/NoteListingOptions';
-import EmptyTrashButton from './EmptyTrashButton';
+import NoteListingOptions from './note-listing-options';
+import EmptyTrashButton from './empty-trash-button';
 
 import type { IconType } from 'react-icons';
 import { NotesRouteVariants } from '@/constants';

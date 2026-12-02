@@ -1,9 +1,9 @@
 import type { IconType } from 'react-icons';
 
-export type NavigationRoute = {
+export type NavigationRoute<TOptionalParams = void> = {
   route: string;
-  pathname: (optionalParams?: any) => string;
-  id?: string;
+  pathname: (optionalParams?: TOptionalParams) => string;
+  id: string;
 };
 
 export type NavTabRouteConfig = {

@@ -1,9 +1,9 @@
 import { EmptyState } from '@/components/EmptyState';
 import type { EmptyStateProps } from '@/components/EmptyState';
-import NoteList from '../NoteList/NoteList';
+import NoteList from './note-list';
 import NoteEditorSidebarHeader, {
   type NoteEditorSidebarHeaderProps,
-} from './NoteEditorSidebarHeader';
+} from './note-editor-sidebar-header';
 
 import type { Note } from '@/libs/types/notes.types';
 

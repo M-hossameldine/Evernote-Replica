@@ -7,9 +7,9 @@ import { useAddNote } from '@/modules/notes/_hooks/use-add-note';
 import Card from '@/components/Cards/Card';
 import DropdownMenu from '@/components/DropdownMenu';
 import { type SubmenuFunctionItemProps } from '@/components/DropdownMenu/SubmenuFunctionItem';
-import { AddNoteWrapper } from '@/modules/notes/_components/AddNoteWrapper/AddNoteWrapper';
-import { NoteItem } from '@/modules/notes/_components/NoteItem/NoteItem';
-import { AddNoteScreenLoading } from '@/modules/notes/_components/AddNoteWrapper/AddNoteScreenLoading';
+import { AddNoteWrapper } from '@/components/modules/notes/add-note-wrapper';
+import { NoteItem } from '@/components/modules/notes/note-item';
+import { AddNoteLoading } from '@/components/modules/notes/add-note-loading';
 
 import { MdPostAdd } from 'react-icons/md';
 import { IoIosArrowForward, IoIosMore } from 'react-icons/io';
@@ -31,7 +31,7 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
       id: uuid(),
       content: 'Go to notes',
       onClick: () => {
-        navigate(NotesRouteVariants.activeNotes.pathname(firstNote));
+        navigate(NotesRouteVariants.activeNotes.pathname({ noteId: firstNote }));
       },
     },
     {
@@ -47,11 +47,11 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
 
   return (
     <Card className={` ${notesWidgetClasses} overflow-hidden`}>
-      {addNoteLoading && <AddNoteScreenLoading />}
+      {addNoteLoading && <AddNoteLoading />}
 
       <header className="flex items-center p-2">
         <Link
-          to={NotesRouteVariants.activeNotes.pathname(firstNote)}
+          to={NotesRouteVariants.activeNotes.pathname({ noteId: firstNote })}
           className="flex items-center rounded p-1 uppercase text-neutral-800 hover:bg-neutral-100"
         >
           Notes
@@ -87,7 +87,7 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
               <NoteItem
                 note={note}
                 className="p2"
-                route={NotesRouteVariants.homeNote.pathname(note.id)}
+                route={NotesRouteVariants.homeNote.pathname({ noteId: note.id })}
               />
             </li>
           ))}

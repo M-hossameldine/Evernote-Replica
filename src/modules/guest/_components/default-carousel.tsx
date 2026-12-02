@@ -6,7 +6,7 @@ import 'slick-carousel/slick/slick.css';
 interface DefaultCarouselProps {
   children?: React.ReactNode;
   settings: object;
-  slides: React.ReactElement<any>[];
+  slides: React.ReactElement<React.ReactNode>[];
 }
 
 const DefaultCarousel = (props: DefaultCarouselProps): React.ReactElement => {

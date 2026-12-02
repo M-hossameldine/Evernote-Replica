@@ -1,5 +1,5 @@
-import { NoteActionsDropdown } from './NoteActionsDropdown';
-import type { NoteActionsDropdownProps } from './NoteActionsDropdown';
+import { NoteActionsDropdown } from './note-actions-dropdown';
+import type { NoteActionsDropdownProps } from './note-actions-dropdown';
 
 export const NoteEditorHeader = ({
   noteId,

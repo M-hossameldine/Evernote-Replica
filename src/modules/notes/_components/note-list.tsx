@@ -1,7 +1,7 @@
 import { useMatch } from 'react-router-dom';
 import type { Note } from '@/libs/types/notes.types';
 
-import NoteItem from '../NoteItem/NoteItem';
+import NoteItem from '../../../components/modules/notes/note-item';
 import { NotesRouteVariants } from '@/constants/routeVariants';
 
 type PropsType = {
@@ -21,8 +21,8 @@ const NoteList = (props: PropsType): React.ReactElement => {
             note={note}
             route={
               isTrashNotes
-                ? NotesRouteVariants.trashNotes.pathname(note.id)
-                : NotesRouteVariants.activeNotes.pathname(note.id)
+                ? NotesRouteVariants.trashNotes.pathname({ noteId: note.id })
+                : NotesRouteVariants.activeNotes.pathname({ noteId: note.id })
             }
           />
         ))}

@@ -1,6 +1,6 @@
 import { useAddNote } from '@/modules/notes/_hooks/use-add-note';
 
-import { AddNoteScreenLoading } from './AddNoteScreenLoading';
+import { AddNoteLoading } from './add-note-loading';
 
 type Props = {
   children?: React.ReactNode;
@@ -17,7 +17,7 @@ export const AddNoteWrapper = (props: Props): React.ReactElement => {
         {props.children}
       </button>
 
-      {isLoading && <AddNoteScreenLoading />}
+      {isLoading && <AddNoteLoading />}
     </>
   );
 };

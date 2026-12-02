@@ -1,8 +1,8 @@
 import { useMatch } from 'react-router-dom';
 
 import { useActiveNotes } from '@/modules/notes/_hooks/use-notes';
-import { NoteEditor } from '@/modules/notes/_components/NoteEditor/NoteEditor';
-import NoteEditorSidebar from '@/modules/notes/_components/NoteEditor/NoteEditorSidebar';
+import { NoteEditor } from '@/modules/notes/_components/note-editor';
+import NoteEditorSidebar from '@/modules/notes/_components/note-editor-sidebar';
 import { EmptyStateIcon } from '@/components/EmptyState';
 
 import { IoIosPaper } from 'react-icons/io';

@@ -17,21 +17,23 @@ export const SidebarRoutesConfig = ({
   firstTrashNoteId,
 }: SidebarRoutesConfigProps): NavTabRouteConfig[] => [
   {
-    id: CommonRouteVariants.userHomePage.id!,
+    id: CommonRouteVariants.userHomePage.id,
     title: 'Home',
     icon: AiFillHome,
     path: CommonRouteVariants.userHomePage.pathname(),
   },
   {
-    id: NotesRouteVariants.activeNotes.id!,
+    id: NotesRouteVariants.activeNotes.id,
     title: 'Notes',
     icon: IoIosPaper,
-    path: NotesRouteVariants.activeNotes.pathname(firstNoteId),
+    path: NotesRouteVariants.activeNotes.pathname({ noteId: firstNoteId }),
   },
   {
-    id: NotesRouteVariants.trashNotes.id!,
+    id: NotesRouteVariants.trashNotes.id,
     title: 'Trash',
     icon: FaTrash,
-    path: NotesRouteVariants.trashNotes.pathname(firstTrashNoteId),
+    path: NotesRouteVariants.trashNotes.pathname({
+      noteId: firstTrashNoteId,
+    }),
   },
 ];

@@ -30,13 +30,17 @@ const PublicHomePage: React.FC = () => {
           className="mt-24"
           primeBtn={{
             text: 'Sign up for free',
-            route: AuthRouteVariants.auth.pathname(AuthMode.REGISTER),
+            route: AuthRouteVariants.auth.pathname({
+              authMode: AuthMode.REGISTER,
+            }),
             className: 'text-lg px-[4.5em]',
           }}
           secondaryBtns={[
             {
               text: 'Already have an account? Log in',
-              route: AuthRouteVariants.auth.pathname(AuthMode.LOGIN),
+              route: AuthRouteVariants.auth.pathname({
+                authMode: AuthMode.LOGIN,
+              }),
               className:
                 'font-semibold text-lg text-neutral-500 hover:text-green-450',
             },

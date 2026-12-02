@@ -36,7 +36,7 @@ const inputClassName =
 export const UserAuthForm: React.FC = () => {
   const navigate = useNavigate();
   const loginRouteMatch = useMatch(
-    AuthRouteVariants.auth.pathname(AuthMode.LOGIN)
+    AuthRouteVariants.auth.pathname({ authMode: AuthMode.LOGIN })
   );
   const isLogin = !!loginRouteMatch;
 
@@ -120,7 +120,7 @@ export const UserAuthForm: React.FC = () => {
                   type="text"
                   id="name"
                   name="name"
-                  onChange={(e: React.ChangeEvent<any>) => {
+                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                     handleChange(e);
                     setRequestError(null);
                   }}
@@ -140,7 +140,7 @@ export const UserAuthForm: React.FC = () => {
                 type="email"
                 id="email"
                 name="email"
-                onChange={(e: React.ChangeEvent<any>) => {
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                   handleChange(e);
                   setRequestError(null);
                 }}
@@ -160,7 +160,7 @@ export const UserAuthForm: React.FC = () => {
             <div className="relative mb-4">
               <Field
                 name="password"
-                onChange={(e: React.ChangeEvent<any>) => {
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                   handleChange(e);
                   setRequestError(null);
                 }}
@@ -237,9 +237,9 @@ export const UserAuthForm: React.FC = () => {
 
               <TextLink
                 text={isLogin ? 'Create account' : 'Sign in'}
-                route={AuthRouteVariants.auth.pathname(
-                  isLogin ? AuthMode.REGISTER : AuthMode.LOGIN
-                )}
+                route={AuthRouteVariants.auth.pathname({
+                  authMode: isLogin ? AuthMode.REGISTER : AuthMode.LOGIN,
+                })}
                 className="inline-flex text-base text-green-600"
                 underline={false}
               />

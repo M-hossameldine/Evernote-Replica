@@ -30,7 +30,7 @@ export const DesktopMenu = (props: Props): React.ReactElement => {
       <nav className="ml-auto flex items-center text-base">
         <ul className="hidden items-center gap-3 lg:flex">
           <Link
-            to={AuthRouteVariants.auth.pathname(AuthMode.LOGIN)}
+            to={AuthRouteVariants.auth.pathname({ authMode: AuthMode.LOGIN })}
             className="text-lg font-semibold text-neutral-700 hover:text-green-600"
           >
             Log In

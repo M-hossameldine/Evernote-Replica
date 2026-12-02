@@ -51,7 +51,9 @@ export const MobileMenu = (props: PropsType): React.ReactElement => {
             <ul className="font-bold uppercase">
               <li className="border-b-[1px] border-neutral-100 py-4 text-sm text-neutral-700 hover:text-green-550">
                 <Link
-                  to={AuthRouteVariants.auth.pathname(AuthMode.LOGIN)}
+                  to={AuthRouteVariants.auth.pathname({
+                    authMode: AuthMode.LOGIN,
+                  })}
                   className="mr-5 font-bold text-neutral-700 hover:text-green-550"
                 >
                   Log In

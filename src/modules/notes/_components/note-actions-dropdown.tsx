@@ -7,7 +7,7 @@ import {
 } from '@/libs/apis/notes.apis';
 
 import ExcludeEventWrapper from '@/components/ExcludeEventWrapper';
-import NoteActionsDropdownItem from './NoteActionsDropdownItem';
+import NoteActionsDropdownItem from './note-actions-dropdown-item';
 
 import { IoIosMore } from 'react-icons/io';
 

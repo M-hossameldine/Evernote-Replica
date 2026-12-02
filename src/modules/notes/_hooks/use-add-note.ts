@@ -12,7 +12,7 @@ export const useAddNote = () => {
       // Timestamps are set by the server.
       payload: { title: '', text: '' },
       onSuccess: note => {
-        navigate(NotesRouteVariants.activeNotes.pathname(note.id));
+        navigate(NotesRouteVariants.activeNotes.pathname({ noteId: note.id }));
       },
     });
   };
