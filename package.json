@@ -23,9 +23,7 @@
     "react-router-dom": "^6.3.0",
     "react-slick": "^0.29.0",
     "slick-carousel": "^1.8.1",
-    "tw-elements": "^1.0.0-alpha12",
     "typescript": "^4.6.4",
-    "uuidv4": "^6.2.13",
     "web-vitals": "^2.1.4",
     "yup": "^0.32.11"
   },

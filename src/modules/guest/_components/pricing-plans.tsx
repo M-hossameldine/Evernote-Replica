@@ -1,5 +1,3 @@
-import 'tw-elements';
-
 import { PriceCard } from './pricing-card';
 
 import { FiArrowRight } from 'react-icons/fi';
@@ -14,10 +12,9 @@ interface PricingPlansProps {
 export const PricingPlans = (props: PricingPlansProps): React.ReactElement => {
   const { className } = props;
 
-  const accordionClasses = `accordion ${className ? className : ''}`;
   return (
     <>
-      <div className={accordionClasses} id="accordionExample5">
+      <div className={className}>
         {PricePlanData.map((card, index) => {
           return <PriceCard key={index} cardData={card} index={index} />;
         })}

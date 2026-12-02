@@ -1,5 +1,4 @@
 import type { PricePlanCardData } from '@/modules/guest/_constants/price-plan.consts';
-import 'tw-elements';
 
 import { BiCheck } from 'react-icons/bi';
 import { IoIosArrowRoundBack, IoIosArrowRoundUp } from 'react-icons/io';
@@ -14,7 +13,6 @@ type PricingPlanProps = {
 export const PriceCard = (props: PricingPlanProps): React.ReactElement => {
   const { title, price, note, features, callToAction } = props.cardData;
   const { index: cardIndex } = props;
-  const showFeaturesByDefault = cardIndex === 0 ? 'show' : '';
 
   const featureList = (
     <ul>
@@ -40,8 +38,8 @@ export const PriceCard = (props: PricingPlanProps): React.ReactElement => {
 
   return (
     <div className="w-full rounded-xl bg-neutral-100 p-4">
-      <div className="accordion-item">
-        <h2 className="accordion-header mb-4">
+      <div>
+        <h2 className="mb-4">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="text-2xl font-semibold uppercase tracking-widest">
               {title}
@@ -57,12 +55,7 @@ export const PriceCard = (props: PricingPlanProps): React.ReactElement => {
           </div>
         </h2>
         <p className="mb-3 mt-6 text-lg font-semibold tracking-wider">{note}</p>
-        <div
-          className={`accordion-collapse collapse md:hidden ${showFeaturesByDefault}`}
-        >
-          <div className="accordion-body">{featureList}</div>
-        </div>
-        <div className="hidden md:block">{featureList}</div>
+        {featureList}
         <ContainedLink
           text={callToAction.text}
           route={callToAction.route}
