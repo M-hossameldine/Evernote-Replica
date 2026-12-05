@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import ExcludeEventWrapper from '@/components/shared/ExcludeEventWrapper';
 import { GhostLink } from '@/components/shared/Links';
 
-import { HorizontalLogo } from '@/assets';
+import HorizontalLogo from '@/assets/images/logo/horizontal-logo.svg';
 import { GrClose } from 'react-icons/gr';
 
 import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';

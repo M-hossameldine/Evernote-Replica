@@ -2,7 +2,7 @@ import FooterColumn from './footer-column';
 import FooterInfoRow from './footer-info-row';
 
 import { FooterData } from '../_constants/footer.consts';
-import { HorizontalLogo } from '@/assets';
+import HorizontalLogo from '@/assets/images/logo/horizontal-logo.svg';
 
 type FooterProps = { className: string };
 

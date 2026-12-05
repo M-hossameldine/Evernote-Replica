@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { GhostLink } from '@/components/shared/Links';
 
 import { FaBars } from 'react-icons/fa';
-import { HorizontalLogo } from '@/assets';
+import HorizontalLogo from '@/assets/images/logo/horizontal-logo.svg';
 
 import { AuthMode } from '@/libs/consts/auth.consts';
 import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';

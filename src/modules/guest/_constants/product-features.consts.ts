@@ -1,13 +1,12 @@
-import {
-  FeatureCalenderIcon,
-  FeatureCalenderImg,
-  FeatureClipTheWebImg,
-  FeatureDocScanningIcon,
-  FeatureHitDeadlineIcon,
-  FeatureHitDeadlineImg,
-  FeaturePaperlessImg,
-  FeatureWebClippingIcon,
-} from '@/assets';
+import FeatureHitDeadlineImg from '@/assets/images/tasks/feature_hit_deadline.png';
+import FeatureHitDeadlineIcon from '@/assets/images/tasks/feature_hit_deadline-icon.svg';
+import FeaturePaperlessImg from '@/assets/images/tasks/feature_go_paperless.png';
+import FeatureDocScanningIcon from '@/assets/images/tasks/feature_go_paper_doc-scanning-icon.svg';
+import FeatureClipTheWebImg from '@/assets/images/tasks/feature_clip_the_web.png';
+import FeatureWebClippingIcon from '@/assets/images/tasks/feature_clip_the_web__web-clipping-icon.svg';
+import FeatureCalenderImg from '@/assets/images/tasks/feature_calendar.png';
+import FeatureCalenderIcon from '@/assets/images/tasks/feature_calendar_icon.svg';
+
 import { IoIosArrowForward } from 'react-icons/io';
 
 // Public Home - Feature Zigzag Section
