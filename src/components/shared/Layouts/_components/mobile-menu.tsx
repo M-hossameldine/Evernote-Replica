@@ -23,7 +23,7 @@ export const MobileMenu = (props: PropsType): React.ReactElement => {
   };
 
   const menuClasses = `
-    fixed top-0 left-0 w-full bg-black/[0.7]  
+    fixed top-0 left-0 w-full bg-black/70  
     transition-all duration-300 ease-in  
     ${showMenu ? ' z-10 opacity-100 ' : ' z-[-2] opacity-0 '} 
     ${className ? className : ''}
@@ -34,7 +34,7 @@ export const MobileMenu = (props: PropsType): React.ReactElement => {
       {showMenu && (
         <ExcludeEventWrapper
           listenerHandler={outsideClickHandler}
-          className="ml-auto h-screen w-full max-w-[26rem] bg-white p-5"
+          className="ml-auto h-screen w-full max-w-104 bg-white p-5"
         >
           <div className="mb-5 flex items-center justify-between md:mb-0">
             <Link
@@ -50,7 +50,7 @@ export const MobileMenu = (props: PropsType): React.ReactElement => {
           </div>
           <nav>
             <ul className="font-bold uppercase">
-              <li className="border-b-[1px] border-neutral-100 py-4 text-sm text-neutral-700 hover:text-green-550">
+              <li className="border-b border-neutral-100 py-4 text-sm text-neutral-700 hover:text-green-550">
                 <Link
                   to={ROUTING_CONFIGS.auth.pathname({
                     authMode: AuthMode.LOGIN,

@@ -1,5 +1,8 @@
+/* Lets @apply use the app's Tailwind theme and utilities (v4 CSS modules are compiled on their own). */
+@reference '../../../index.css';
+
 .notification {
-  @apply fixed left-2/4 top-10 z-[-1] flex -translate-x-1/2 rounded-md text-white opacity-0 transition-all ease-in;
+  @apply fixed top-10 left-2/4 z-[-1] flex -translate-x-1/2 rounded-md text-white opacity-0 transition-all ease-in;
 }
 
 .message {

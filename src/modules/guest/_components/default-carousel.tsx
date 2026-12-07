@@ -1,8 +1,5 @@
 import Slider from 'react-slick';
 
-import 'slick-carousel/slick/slick-theme.css';
-import 'slick-carousel/slick/slick.css';
-
 interface DefaultCarouselProps {
   children?: React.ReactNode;
   settings: object;

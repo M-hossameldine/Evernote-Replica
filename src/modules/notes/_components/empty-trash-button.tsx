@@ -9,7 +9,7 @@ const EmptyTrashButton: React.FC = () => {
 
   return (
     <button
-      className="ml-auto rounded bg-neutral-300 px-3 py-1 text-sm text-white"
+      className="ml-auto rounded-sm bg-neutral-300 px-3 py-1 text-sm text-white"
       onClick={emptyTrashHandler}
     >
       Empty Trash

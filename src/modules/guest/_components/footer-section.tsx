@@ -14,7 +14,7 @@ export const Footer = (props: FooterProps): React.ReactElement => {
       {/* logo */}
       <div className="mb-14 border-b-2 border-black pb-14">
         <img
-          className="w-[9rem] sm:w-auto"
+          className="w-36 sm:w-auto"
           src={HorizontalLogo}
           alt="Evernote Logo"
         />

@@ -1,8 +1,5 @@
 import Slider from 'react-slick';
 
-import 'slick-carousel/slick/slick-theme.css';
-import 'slick-carousel/slick/slick.css';
-
 import SimpleFeatureBlock from './simple-feature-block';
 
 interface FeatureCarouselDataItem {

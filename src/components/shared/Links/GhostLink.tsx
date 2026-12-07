@@ -30,7 +30,7 @@ export const GhostLink = (props: LinkProps): React.ReactElement => {
 
   const linkClasses = `table ${textClr} ${textHoverColor}
     border-solid border-2 ${borderClr} ${borderHoverColor}
-    p-[4em] py-[0.5em] rounded
+    p-[4em] py-[0.5em] rounded-sm
    ${className ? className : ''}`;
 
   return (

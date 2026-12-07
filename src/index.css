@@ -1,53 +1,94 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-/* 
-#1a1a1a
-#333333
-#404040
-#777777
-#a6a6a6
-#7f7f7f
-#f8f8f8 
+@import 'tailwindcss';
+/*
+  Left unlayered on purpose. Unlayered CSS beats every Tailwind layer, which
+  matches v3 where several slick rules out-specified utilities (the carousels
+  rely on that). Utilities that must beat slick use `!`, e.g.
+  [&_.slick-track]:flex! in logo-carousel.tsx.
 */
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
-    'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans',
-    'Helvetica Neue', sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import 'slick-carousel/slick/slick.css';
+@import 'slick-carousel/slick/slick-theme.css';
+
+@theme {
+  --breakpoint-xs: 420px;
+
+  --color-green-450: #14cc45;
+  --color-green-550: #00a82d;
+
+  /*
+    v3 values for the default colors the app uses whose v4 (oklch) versions
+    look visibly different. The greys and neutrals match, so they're not here.
+    Replace these with design tokens during the shadcn/ui migration.
+  */
+  --color-green-500: #22c55e;
+  --color-green-600: #16a34a;
+  --color-green-700: #15803d;
+  --color-indigo-500: #6366f1;
+  --color-red-500: #ef4444;
+  --color-red-700: #b91c1c;
+  --color-sky-700: #0369a1;
+
+  --shadow-even-1: 0 0 3px 2px rgba(0, 0, 0, 0.05);
+  --shadow-even-2: 0 0 4px 2px rgba(0, 0, 0, 0.2);
+  --shadow-even-3: 0 0 14px 1px rgba(0, 0, 0, 0.2);
+
+  --background-image-auth-bg: url('./modules/auth/_assets/images/auth-bg.png');
+  --background-image-home-bg: url('./modules/profile/_assets/images/home.jpg');
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
-}
-
-@layer components {
-  .break-word-break {
-    word-break: break-word;
+/*
+  Tailwind v3 preflight defaults that v4 dropped, kept so the UI looks and
+  behaves the same. Remove each one once the elements that rely on it set
+  the value explicitly (e.g. when they move to shadcn/ui components).
+*/
+@layer base {
+  /* v4 default border color is `currentcolor`; v3 used gray-200. */
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
   }
 
-  /* section wrapper */
-  .wrapper {
-    @apply mx-auto w-full max-w-[75rem] px-[5%] xl:px-0;
+  /* v4 placeholders are the text color at 50% opacity; v3 used gray-400. */
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-gray-400);
   }
 
-  /* Scrollbar for Firefox */
-  .scrollbar-box {
-    scrollbar-color: transparent transparent;
-    scrollbar-width: thin;
+  /* v4 buttons use the default cursor; v3 used a pointer. */
+  button:not(:disabled),
+  [role='button']:not(:disabled) {
+    cursor: pointer;
   }
 
-  .scrollbar-box:hover {
-    scrollbar-color: rgb(163, 163, 163) transparent;
+  /*
+  #1a1a1a
+  #333333
+  #404040
+  #777777
+  #a6a6a6
+  #7f7f7f
+  #f8f8f8
+  */
+  body {
+    margin: 0;
+    font-family:
+      -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+      'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  code {
+    font-family:
+      source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
   }
 
   /* Scrollbar for Chrome & Safari & Edge */
   ::-webkit-scrollbar {
-    @apply absolute right-1 top-0 mr-2 h-2 w-2;
+    @apply absolute top-0 right-1 mr-2 h-2 w-2;
   }
 
   ::-webkit-scrollbar-track {
@@ -60,5 +101,24 @@ code {
 
   *:hover > ::-webkit-scrollbar-thumb {
     @apply bg-neutral-400;
+  }
+}
+
+@utility break-word-break {
+  word-break: break-word;
+}
+
+/* section wrapper */
+@utility wrapper {
+  @apply mx-auto w-full max-w-300 px-[5%] xl:px-0;
+}
+
+/* Scrollbar for Firefox */
+@utility scrollbar-box {
+  scrollbar-color: transparent transparent;
+  scrollbar-width: thin;
+
+  &:hover {
+    scrollbar-color: rgb(163, 163, 163) transparent;
   }
 }

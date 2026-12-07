@@ -53,7 +53,7 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
       <header className="flex items-center p-2">
         <Link
           to={ROUTING_CONFIGS.activeNotes.pathname({ noteId: firstNote })}
-          className="flex items-center rounded p-1 uppercase text-neutral-800 hover:bg-neutral-100"
+          className="flex items-center rounded-sm p-1 uppercase text-neutral-800 hover:bg-neutral-100"
         >
           Notes
           <IoIosArrowForward
@@ -62,14 +62,14 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
           />
         </Link>
 
-        <AddNoteWrapper className="ml-auto rounded p-1 hover:bg-neutral-100">
+        <AddNoteWrapper className="ml-auto rounded-sm p-1 hover:bg-neutral-100">
           <MdPostAdd size="20" className="shrink-0 text-neutral-600" />
         </AddNoteWrapper>
 
         <DropdownMenu
           menuHeader={{
             content: <IoIosMore />,
-            className: 'text-neutral-500 hover:bg-neutral-100 rounded p-1',
+            className: 'text-neutral-500 hover:bg-neutral-100 rounded-sm p-1',
           }}
           className="ml-2"
           submenuItemsData={dropdownData}
@@ -83,7 +83,7 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
           {notes.map(note => (
             <li
               key={note.id}
-              className="min-w-[11rem] rounded-md shadow-even-1"
+              className="min-w-44 rounded-md shadow-even-1"
             >
               <NoteItem
                 note={note}

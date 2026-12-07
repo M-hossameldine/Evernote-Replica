@@ -29,7 +29,7 @@ type RegisterFormValues = z.infer<typeof registerValidationSchema>;
 const FORM_FIELDS = ['name', 'email', 'password'] as const;
 
 const inputClassName =
-  'w-full rounded border border-gray-300 bg-white px-3 py-1 text-base leading-8 text-gray-700 shadow-even-1 outline-none transition-colors duration-200 ease-in-out focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200';
+  'w-full rounded-sm border border-gray-300 bg-white px-3 py-1 text-base leading-8 text-gray-700 shadow-even-1 outline-hidden transition-colors duration-200 ease-in-out focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200';
 
 export const UserAuthForm: React.FC = () => {
   // Navigation
@@ -104,12 +104,12 @@ export const UserAuthForm: React.FC = () => {
   return (
     <form
       onSubmit={handleSubmit(submitHandler)}
-      className="relative z-10 mx-auto mt-10 h-screen w-full rounded-lg bg-white p-8 shadow-even-3 md:mt-0 md:h-auto md:w-[32rem]"
+      className="relative z-10 mx-auto mt-10 h-screen w-full rounded-lg bg-white p-8 shadow-even-3 md:mt-0 md:h-auto md:w-lg"
     >
       <div className="mx-auto flex max-w-[20rem] flex-col">
         <Link
           to={ROUTING_CONFIGS.publicHomePage.pathname()}
-          className="mx-auto max-w-[11rem]"
+          className="mx-auto max-w-44"
         >
           <img src={VerticalLogo} alt="Evernote Logo" />
         </Link>
@@ -215,7 +215,7 @@ export const UserAuthForm: React.FC = () => {
         <button
           type={isLoading ? 'button' : 'submit'}
           aria-label={'Form Submit'}
-          className="flex items-center justify-center rounded border-0 bg-green-500 px-6 py-2 text-lg text-white hover:bg-green-600 focus:outline-none"
+          className="flex items-center justify-center rounded-sm border-0 bg-green-500 px-6 py-2 text-lg text-white hover:bg-green-600 focus:outline-hidden"
         >
           {!isLoading && (!isLogin ? 'Sign up' : 'Sign in')}
           {isLoading && <DefaultSpinner borderColor="border-white" />}

@@ -57,7 +57,7 @@ const PublicHomePage: React.FC = () => {
           </div>
 
           {/* desktop features*/}
-          <ul className="hidden w-[15rem] shrink-0 flex-col gap-4 md:flex">
+          <ul className="hidden w-60 shrink-0 flex-col gap-4 md:flex">
             {ProductValuesData.map((feature, index) => (
               <SimpleFeatureBlock
                 key={index + feature.title}

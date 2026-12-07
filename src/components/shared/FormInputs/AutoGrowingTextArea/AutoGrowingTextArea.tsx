@@ -24,7 +24,7 @@ export const AutoGrowingTextArea = (props: PropsType): React.ReactElement => {
     readonly = false,
   } = props;
 
-  const textareaClasses = `${inputClassName} absolute resize-none overflow-hidden w-full h-full min-h-[2.5rem] outline-none  `;
+  const textareaClasses = `${inputClassName} absolute resize-none overflow-hidden w-full h-full min-h-10 outline-hidden  `;
 
   return (
     <div className={`${className} relative w-full`}>
@@ -42,7 +42,7 @@ export const AutoGrowingTextArea = (props: PropsType): React.ReactElement => {
 
       {/*For Height Auto Growing */}
       <div
-        className={`${autoGrowClassName} break-word-break invisible relative w-full whitespace-pre-wrap break-words`}
+        className={`${autoGrowClassName} break-word-break invisible relative w-full whitespace-pre-wrap wrap-break-word`}
       >
         {textValue}t
       </div>

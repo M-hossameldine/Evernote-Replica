@@ -12,7 +12,7 @@ type Props = { onShowMenu: () => void };
 
 export const DesktopMenu = (props: Props): React.ReactElement => {
   return (
-    <div className="container mx-auto flex max-w-[75rem] items-center p-5">
+    <div className="container mx-auto flex max-w-300 items-center p-5">
       <Link
         to={ROUTING_CONFIGS.publicHomePage.pathname()}
         className="title-font mr-auto flex items-center font-medium text-gray-900"

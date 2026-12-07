@@ -19,10 +19,10 @@ export const PriceCard = (props: PricingPlanProps): React.ReactElement => {
       {features.map((feature, featureIndex) => (
         <li
           key={featureIndex}
-          className="mb-2 flex items-start font-[400] tracking-tight"
+          className="mb-2 flex items-start font-normal tracking-tight"
         >
           <span
-            className={`mr-2 inline-flex flex-shrink-0 items-center justify-center text-green-600`}
+            className={`mr-2 inline-flex shrink-0 items-center justify-center text-green-600`}
           >
             {cardIndex !== 0 && featureIndex === 0 ? (
               <FeatureArrowIcon />
@@ -45,7 +45,7 @@ export const PriceCard = (props: PricingPlanProps): React.ReactElement => {
               {title}
             </h3>
           </div>
-          <div className="flex items-end text-3xl font-bold leading-none lg:text-4xl">
+          <div className="flex items-end text-3xl leading-none font-bold lg:text-4xl lg:leading-10">
             ${price}
             {+price > 0 && (
               <span className="ml-1 text-base font-semibold uppercase">

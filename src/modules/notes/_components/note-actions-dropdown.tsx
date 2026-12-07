@@ -85,7 +85,7 @@ export const NoteActionsDropdown = ({
         </button>
 
         <div
-          className={`absolute right-0 top-[150%] z-10 whitespace-nowrap rounded bg-white p-2 text-sm shadow-even-2 ${
+          className={`absolute right-0 top-[150%] z-10 whitespace-nowrap rounded-sm bg-white p-2 text-sm shadow-even-2 ${
             isExpanded ? 'scale-100' : 'scale-0'
           }`}
         >

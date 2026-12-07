@@ -15,11 +15,11 @@ export const HomePrivateHeader: React.FC = () => {
   }
 
   return (
-    <header className="bg-home-bg h-[28rem] bg-cover bg-center bg-no-repeat px-6 py-4">
+    <header className="bg-home-bg h-112 bg-cover bg-center bg-no-repeat px-6 py-4">
       <nav className="flex items-center justify-evenly gap-4 text-neutral-100">
         <p className="text-xl">Good {greeting}!</p>
         <small className="ml-auto uppercase"> {todayTimestamp}</small>
-        <button className="flex items-center gap-1 rounded bg-neutral-100 px-2 py-1 text-neutral-800">
+        <button className="flex items-center gap-1 rounded-sm bg-neutral-100 px-2 py-1 text-neutral-800">
           <RiHomeGearFill size="20" className="shrink-0" />
           <span className="hidden text-sm md:block">Customize</span>
         </button>

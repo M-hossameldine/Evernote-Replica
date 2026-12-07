@@ -25,11 +25,11 @@ export const HeroSection = (props: HeroSectionProps): React.ReactElement => {
 
   return (
     <section
-      className={`container mx-auto max-w-[75rem] px-4 text-center md:px-12 lg:px-24 ${
+      className={`container mx-auto max-w-300 px-4 text-center md:px-12 lg:px-24 ${
         className ? className : ''
       } `}
     >
-      <h1 className="mb-2 mt-4 text-[length:clamp(2.2rem,7vw,3.5rem)] font-bold leading-[150%]">
+      <h1 className="mb-2 mt-4 text-[clamp(2.2rem,7vw,3.5rem)] font-bold leading-[150%]">
         {title}
       </h1>
       <h5 className="mb-8 text-2xl">{description}</h5>

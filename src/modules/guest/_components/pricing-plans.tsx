@@ -23,7 +23,7 @@ export const PricingPlans = (props: PricingPlansProps): React.ReactElement => {
         <div className="flex justify-between">
           <div>
             <h3 className="pb-3 text-2xl uppercase">Evernote Teams</h3>
-            <p className="pb-6 text-4xl font-semibold sm:text-[40px]">
+            <p className="pb-6 text-4xl font-semibold sm:text-[40px] sm:leading-10">
               $14.99
               <span className="text-base font-semibold uppercase sm:text-lg">
                 {' '}

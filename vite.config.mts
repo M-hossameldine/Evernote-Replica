@@ -1,3 +1,4 @@
+import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import { loadEnv, type ProxyOptions, type UserConfig } from 'vite';
@@ -50,7 +51,7 @@ export default ({ mode }: { mode: string }): UserConfig => {
       port: 4600,
       proxy: apiProxy(env),
     },
-    plugins: [react(), svgrPlugin()],
+    plugins: [react(), tailwindcss(), svgrPlugin()],
     optimizeDeps: {
       include: ['matchmedia-polyfill'], // Ensure this package is included in optimization
     },

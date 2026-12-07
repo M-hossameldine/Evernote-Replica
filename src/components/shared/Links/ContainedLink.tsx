@@ -19,7 +19,7 @@ export const ContainedLink = (
 ): React.ReactElement => {
   const { text, icon, className, route, isExternal } = props;
 
-  const linkClasses = ` table text-white bg-green-550 hover:bg-green-450 font-semibold py-[0.7em] rounded 
+  const linkClasses = ` table text-white bg-green-550 hover:bg-green-450 font-semibold py-[0.7em] rounded-sm 
     ${className ? className : ''}`;
 
   return (

@@ -35,9 +35,9 @@ const RowCard = (props: RowCardProps): React.ReactElement => {
     <div
       className={`flex flex-col justify-between ${cardDirectionStyle} overflow-hidden ${className}`}
     >
-      <div className="mx-auto mb-8 max-w-[28rem] sm:mx-0 sm:mb-0 sm:max-w-[calc(50%-3rem)]">
+      <div className="mx-auto mb-8 max-w-md sm:mx-0 sm:mb-0 sm:max-w-[calc(50%-3rem)]">
         <img
-          className="mx-auto block max-h-[22rem] max-w-full"
+          className="mx-auto block max-h-88 max-w-full"
           src={cardImg.img}
           alt={cardImg.altText}
         />
@@ -45,7 +45,7 @@ const RowCard = (props: RowCardProps): React.ReactElement => {
       <div className="flex flex-1 flex-col justify-center sm:max-w-[calc(50%-3rem)]">
         {cardIcon && (
           <img
-            className="mb-5 hidden max-w-[4rem] sm:block"
+            className="mb-5 hidden max-w-16 sm:block"
             src={cardIcon.img}
             alt={cardIcon.altText}
           />
