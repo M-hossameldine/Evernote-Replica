@@ -1,11 +1,11 @@
-import FeatureHitDeadlineImg from '@/assets/images/tasks/feature_hit_deadline.png';
-import FeatureHitDeadlineIcon from '@/assets/images/tasks/feature_hit_deadline-icon.svg';
-import FeaturePaperlessImg from '@/assets/images/tasks/feature_go_paperless.png';
-import FeatureDocScanningIcon from '@/assets/images/tasks/feature_go_paper_doc-scanning-icon.svg';
-import FeatureClipTheWebImg from '@/assets/images/tasks/feature_clip_the_web.png';
-import FeatureWebClippingIcon from '@/assets/images/tasks/feature_clip_the_web__web-clipping-icon.svg';
-import FeatureCalenderImg from '@/assets/images/tasks/feature_calendar.png';
-import FeatureCalenderIcon from '@/assets/images/tasks/feature_calendar_icon.svg';
+import FeatureHitDeadlineImg from '@/modules/guest/_assets/images/feature_hit_deadline.png';
+import FeatureHitDeadlineIcon from '@/modules/guest/_assets/images/feature_hit_deadline-icon.svg';
+import FeaturePaperlessImg from '@/modules/guest/_assets/images/feature_go_paperless.png';
+import FeatureDocScanningIcon from '@/modules/guest/_assets/images/feature_go_paper_doc-scanning-icon.svg';
+import FeatureClipTheWebImg from '@/modules/guest/_assets/images/feature_clip_the_web.png';
+import FeatureWebClippingIcon from '@/modules/guest/_assets/images/feature_clip_the_web__web-clipping-icon.svg';
+import FeatureCalenderImg from '@/modules/guest/_assets/images/feature_calendar.png';
+import FeatureCalenderIcon from '@/modules/guest/_assets/images/feature_calendar_icon.svg';
 
 import { IoIosArrowForward } from 'react-icons/io';
 
