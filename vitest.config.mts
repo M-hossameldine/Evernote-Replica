@@ -1,21 +1,19 @@
 import path from 'node:path';
 import { defineConfig } from 'vitest/config';
 
-import configuration from './vite.config';
+import configuration from './vite.config.mts';
 
 export default defineConfig({
   ...configuration({ mode: 'test' }),
   test: {
     globals: true,
     environment: 'jsdom',
-    setupFiles: path.resolve(__dirname, 'test/setupTests.ts'),
-    environmentMatchGlobs: [
-      ['**/*.test.tsx', 'jsdom'],
-      ['**/*.component.test.ts', 'jsdom'],
-    ],
+    setupFiles: path.resolve(import.meta.dirname, 'test/setupTests.ts'),
     coverage: {
-      statements: 54.92,
-      thresholdAutoUpdate: true,
+      thresholds: {
+        statements: 54.92,
+        autoUpdate: true,
+      },
       include: ['src/**/*'],
       exclude: [
         'test/**',
@@ -27,7 +25,6 @@ export default defineConfig({
         '**/*.solution.tsx',
         '**/coverage/**',
       ],
-      all: true,
     },
   },
 });

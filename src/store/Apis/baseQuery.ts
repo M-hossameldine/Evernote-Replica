@@ -115,9 +115,11 @@ export const envelopeBaseQuery: ApiBaseQuery = async (
 
 let refreshPromise: Promise<RefreshedSession | null> | null = null;
 
-const runExclusive = <T>(task: () => Promise<T>): Promise<T> => {
+const runExclusive = async <T>(task: () => Promise<T>): Promise<T> => {
   const locks = typeof navigator !== 'undefined' ? navigator.locks : undefined;
-  return locks ? locks.request(REFRESH_LOCK_NAME, task) : task();
+  // `locks.request` is typed as Promise<callback return>, i.e. a nested
+  // Promise here; awaiting it flattens the type the same way it does at runtime.
+  return locks ? await locks.request(REFRESH_LOCK_NAME, task) : task();
 };
 
 /**

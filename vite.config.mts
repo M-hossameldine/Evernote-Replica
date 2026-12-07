@@ -2,7 +2,6 @@ import react from '@vitejs/plugin-react';
 import path from 'path';
 import { loadEnv, type ProxyOptions, type UserConfig } from 'vite';
 import svgrPlugin from 'vite-plugin-svgr';
-import viteTsconfigPaths from 'vite-tsconfig-paths';
 
 /**
  * Dev-only proxy to a remote API (e.g. the live backend).
@@ -51,14 +50,14 @@ export default ({ mode }: { mode: string }): UserConfig => {
       port: 4600,
       proxy: apiProxy(env),
     },
-    plugins: [react(), viteTsconfigPaths(), svgrPlugin()],
+    plugins: [react(), svgrPlugin()],
     optimizeDeps: {
       include: ['matchmedia-polyfill'], // Ensure this package is included in optimization
     },
     root: '.',
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, './src'),
+        '@': path.resolve(import.meta.dirname, './src'),
       },
     },
   };
