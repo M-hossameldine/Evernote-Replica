@@ -4,7 +4,7 @@ import { defineConfig } from 'vitest/config';
 import configuration from './vite.config';
 
 export default defineConfig({
-  ...configuration,
+  ...configuration({ mode: 'test' }),
   test: {
     globals: true,
     environment: 'jsdom',
