@@ -109,7 +109,7 @@ const PublicHomePage: React.FC = () => {
               Icon: IoIosArrowRoundForward,
               iconStyle: 'mt-1 text-xl',
             }}
-            className="jus mx-auto inline-flex w-auto items-center text-lg font-bold uppercase tracking-wider text-green-600"
+            className="jus mx-auto inline-flex w-auto items-center text-lg font-bold tracking-wider text-green-600 uppercase"
             underline={false}
           />
         </div>

@@ -71,7 +71,7 @@ const DropdownMenu = (props: DropdownMenuProps): React.ReactElement => {
 
       {/* Submenu */}
       <Submenu
-        className={`absolute z-10 ${submenuPosition.x} ${submenuPosition.y} ${isExpanded ? 'scale-100' : 'scale-0'} whitespace-nowrap rounded-sm bg-white py-2 text-sm shadow-even-2`}
+        className={`absolute z-10 ${submenuPosition.x} ${submenuPosition.y} ${isExpanded ? 'scale-100' : 'scale-0'} rounded-sm bg-white py-2 text-sm whitespace-nowrap shadow-even-2`}
         onClick={hideDropdownHandler}
         submenuItemsData={props.submenuItemsData}
       />

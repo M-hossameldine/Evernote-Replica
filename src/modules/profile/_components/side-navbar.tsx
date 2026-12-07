@@ -29,7 +29,7 @@ const SideNavBar: React.FC = () => {
               <div className="flex cursor-pointer gap-2">
                 <FaUserCircle className="shrink-0 text-3xl" />
                 <div className="flex w-full items-center justify-between gap-1">
-                  <span className="w-36 scale-0 overflow-hidden truncate text-start transition ease-out lg:scale-100">
+                  <span className="w-36 scale-0 truncate overflow-hidden text-start transition ease-out lg:scale-100">
                     <small className="scale-0 text-start transition ease-out lg:scale-100">
                       {userInfo?.email}
                     </small>

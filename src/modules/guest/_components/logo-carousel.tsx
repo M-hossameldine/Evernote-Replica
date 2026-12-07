@@ -40,7 +40,7 @@ const LogoCarousel = (props: LogoCarouselProps): React.ReactElement => {
       </div>
       {/* Logo Track Slider */}
       {/* .slick-* elements are rendered by react-slick, so they're styled from here */}
-      <div className="mt-12 [&_.slick-slide.slick-active.slick-current]:opacity-100 [&_.slick-slide]:opacity-25 [&_.slick-slide]:transition-all [&_.slick-slide]:duration-100 [&_.slick-slide]:ease-out [&_.slick-track]:flex! [&_.slick-track]:items-center!">
+      <div className="mt-12 [&_.slick-slide]:opacity-25 [&_.slick-slide]:transition-all [&_.slick-slide]:duration-100 [&_.slick-slide]:ease-out [&_.slick-slide.slick-active.slick-current]:opacity-100 [&_.slick-track]:flex! [&_.slick-track]:items-center!">
         <Slider
           asNavFor={nav1!}
           ref={slider2 => setNav2(slider2)}

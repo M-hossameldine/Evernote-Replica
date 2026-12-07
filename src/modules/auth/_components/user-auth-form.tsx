@@ -114,7 +114,7 @@ export const UserAuthForm: React.FC = () => {
           <img src={VerticalLogo} alt="Evernote Logo" />
         </Link>
 
-        <p className="mx-auto mb-12 mt-5 text-neutral-600">
+        <p className="mx-auto mt-5 mb-12 text-neutral-600">
           Remember everything important.
         </p>
 

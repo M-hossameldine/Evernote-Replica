@@ -53,7 +53,7 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
       <header className="flex items-center p-2">
         <Link
           to={ROUTING_CONFIGS.activeNotes.pathname({ noteId: firstNote })}
-          className="flex items-center rounded-sm p-1 uppercase text-neutral-800 hover:bg-neutral-100"
+          className="flex items-center rounded-sm p-1 text-neutral-800 uppercase hover:bg-neutral-100"
         >
           Notes
           <IoIosArrowForward
@@ -81,10 +81,7 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
       <div className="scrollbar-box overflow-hidden overflow-x-scroll p-3">
         <ul className="flex gap-3">
           {notes.map(note => (
-            <li
-              key={note.id}
-              className="min-w-44 rounded-md shadow-even-1"
-            >
+            <li key={note.id} className="min-w-44 rounded-md shadow-even-1">
               <NoteItem
                 note={note}
                 className="p2"

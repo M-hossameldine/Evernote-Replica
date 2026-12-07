@@ -57,7 +57,7 @@ const RowCard = (props: RowCardProps): React.ReactElement => {
 
         <TextLink
           text={callToAction.text}
-          className="flex flex-row items-center gap-1 text-base font-bold uppercase tracking-wider text-green-550 hover:text-green-500"
+          className="flex flex-row items-center gap-1 text-base font-bold tracking-wider text-green-550 uppercase hover:text-green-500"
           route={callToAction.route}
           underline={false}
           icon={{ Icon: callToAction.icon.Icon, iconStyle: 'mt-1' }}

@@ -29,7 +29,7 @@ export const HeroSection = (props: HeroSectionProps): React.ReactElement => {
         className ? className : ''
       } `}
     >
-      <h1 className="mb-2 mt-4 text-[clamp(2.2rem,7vw,3.5rem)] font-bold leading-[150%]">
+      <h1 className="mt-4 mb-2 text-[clamp(2.2rem,7vw,3.5rem)] leading-[150%] font-bold">
         {title}
       </h1>
       <h5 className="mb-8 text-2xl">{description}</h5>

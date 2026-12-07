@@ -41,7 +41,7 @@ const SideNavTab = (props: SideNavTabProps): ReactElement => {
         </span>
         <span
           className={
-            'lg:text-md absolute left-[115%] top-0 scale-0 whitespace-nowrap rounded-md bg-neutral-800 p-2 px-3 text-sm transition ease-linear group-hover:scale-100 lg:static lg:scale-100 lg:bg-transparent lg:p-0 ' +
+            'lg:text-md absolute top-0 left-[115%] scale-0 rounded-md bg-neutral-800 p-2 px-3 text-sm whitespace-nowrap transition ease-linear group-hover:scale-100 lg:static lg:scale-100 lg:bg-transparent lg:p-0 ' +
             textClasses
           }
         >

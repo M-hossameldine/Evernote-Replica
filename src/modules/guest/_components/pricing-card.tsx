@@ -41,7 +41,7 @@ export const PriceCard = (props: PricingPlanProps): React.ReactElement => {
       <div>
         <h2 className="mb-4">
           <div className="mb-3 flex items-center justify-between">
-            <h3 className="text-2xl font-semibold uppercase tracking-widest">
+            <h3 className="text-2xl font-semibold tracking-widest uppercase">
               {title}
             </h3>
           </div>
@@ -54,7 +54,7 @@ export const PriceCard = (props: PricingPlanProps): React.ReactElement => {
             )}
           </div>
         </h2>
-        <p className="mb-3 mt-6 text-lg font-semibold tracking-wider">{note}</p>
+        <p className="mt-6 mb-3 text-lg font-semibold tracking-wider">{note}</p>
         {featureList}
         <ContainedLink
           text={callToAction.text}

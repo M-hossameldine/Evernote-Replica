@@ -24,7 +24,7 @@ const NoteEditorSidebarHeader = (
   const notesNumber = notes?.length;
 
   return (
-    <div className="border-b border-b-neutral-300 p-4 pl-5 pt-5 shadow-xs">
+    <div className="border-b border-b-neutral-300 p-4 pt-5 pl-5 shadow-xs">
       <div className="flex items-center gap-1 pb-3 text-neutral-700">
         <headerData.icon size="18" className="shrink-0" />
         <h2 className="text-xl">{headerData.title}</h2>

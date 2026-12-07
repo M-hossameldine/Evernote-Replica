@@ -12,7 +12,7 @@ export const UserLayout = (props: UserLayoutProps) => {
     <main className={`${className} flex h-screen min-h-screen w-full`}>
       <SideNavBar />
 
-      <div className="scrollbar-box w-full overflow-y-scroll bg-neutral-200">
+      <div className="w-full scrollbar-box overflow-y-scroll bg-neutral-200">
         {props.children}
       </div>
     </main>

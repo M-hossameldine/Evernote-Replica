@@ -42,7 +42,7 @@ export const AutoGrowingTextArea = (props: PropsType): React.ReactElement => {
 
       {/*For Height Auto Growing */}
       <div
-        className={`${autoGrowClassName} break-word-break invisible relative w-full whitespace-pre-wrap wrap-break-word`}
+        className={`${autoGrowClassName} invisible relative w-full wrap-break-word break-word-break whitespace-pre-wrap`}
       >
         {textValue}t
       </div>

@@ -22,12 +22,12 @@ function apiProxy(env: Record<string, string>): Record<string, ProxyOptions> {
       target,
       changeOrigin: true,
       secure: true,
-      configure: (proxy) => {
-        proxy.on('proxyReq', (proxyReq) => {
+      configure: proxy => {
+        proxy.on('proxyReq', proxyReq => {
           if (origin) proxyReq.setHeader('origin', origin);
           proxyReq.removeHeader('referer');
         });
-        proxy.on('proxyRes', (proxyRes) => {
+        proxy.on('proxyRes', proxyRes => {
           // The browser talks to localhost, so the remote CORS headers are moot.
           delete proxyRes.headers['access-control-allow-origin'];
           delete proxyRes.headers['access-control-allow-credentials'];

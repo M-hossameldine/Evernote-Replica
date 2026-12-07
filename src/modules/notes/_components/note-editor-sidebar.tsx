@@ -19,7 +19,7 @@ const NoteEditorSidebar = (
   const { notes, header, emptyStateProps } = props;
 
   return (
-    <div className="flex h-screen min-w-[18rem] max-w-[24rem] flex-col bg-neutral-100">
+    <div className="flex h-screen max-w-[24rem] min-w-[18rem] flex-col bg-neutral-100">
       {/* sidebar header*/}
       <NoteEditorSidebarHeader notes={notes} headerData={header} />
 
