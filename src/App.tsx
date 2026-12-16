@@ -1,43 +1,28 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
 
-import { useInitAppAuth } from '~modules/auth/data/remote';
+import { useInitAppAuth } from '@/libs/apis/auth.apis';
 import {
   useGetActiveNotesQuery,
   useGetTrashNotesQuery,
-} from '~modules/notes/data/remote';
+} from '@/libs/apis/notes.apis';
 
-import { AuthorizedLayout, PublicLayout } from './components/Layouts';
-import Notification from './components/Notification';
-import { ScreenLoading } from './components/Loading';
+import { LazyLoadingProvider } from '@/components/providers/lazy-loading.provider';
+import { UserLayout } from '@/components/shared/Layouts/user-layout';
+import { GuestLayout } from '@/components/shared/Layouts/guest-layout';
+import Notification from '@/components/shared/Notification';
+import { ScreenLoading } from '@/components/shared/Loading';
 
-import {
-  CommonRouteVariants,
-  AuthRouteVariants,
-  NotesRouteVariants,
-} from '~constants/routeVariants';
+import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 
-const PublicHomePage = React.lazy(
-  () =>
-    import(
-      './modules/AuthFree/presentation/pages/PublicHomePage/PublicHomePage'
-    )
-);
-const UserProfile = React.lazy(
-  () => import('./modules/profile/presentation/pages/UserProfile')
-);
-const UserAuthPage = React.lazy(
-  () => import('./modules/auth/presentation/pages/UserAuth/UserAuth')
-);
-const NotesPage = React.lazy(
-  () => import('./modules/notes/presentation/pages/NotesPage')
-);
-const TrashPage = React.lazy(
-  () => import('./modules/notes/presentation/pages/TrashPage')
-);
-const DownloadPage = React.lazy(
-  () => import('./modules/AuthFree/presentation/pages/DownloadPage')
-);
+const PublicHomePage = React.lazy(() => import('./modules/guest/landing-page'));
+const UserProfile = React.lazy(() => import('./modules/profile/user-profile'));
+const UserAuthPage = React.lazy(() => import('./modules/auth/user-auth'));
+
+// Notes Pages
+const NotesPage = React.lazy(() => import('./modules/notes/active-notes'));
+const TrashPage = React.lazy(() => import('./modules/notes/trash-notes'));
+const DownloadPage = React.lazy(() => import('./modules/guest/download-page'));
 
 function App() {
   const { isAuthorized, isLoading: isLoadingAuth } = useInitAppAuth();
@@ -51,7 +36,7 @@ function App() {
 
   const initialLoading = isLoadingAuth || isLoadingNotes || isLoadingTrashNotes;
 
-  const Layout = isAuthorized ? AuthorizedLayout : PublicLayout;
+  const Layout = isAuthorized ? UserLayout : GuestLayout;
 
   return (
     <>
@@ -60,58 +45,54 @@ function App() {
       {initialLoading ? (
         <ScreenLoading />
       ) : !isAuthorized ? (
-        <Suspense fallback={<ScreenLoading />}>
+        <LazyLoadingProvider>
           <Layout>
             <Routes>
               <Route
-                path={CommonRouteVariants.publicHomePage.route}
+                path={ROUTING_CONFIGS.publicHomePage.route}
                 element={<PublicHomePage />}
               />
               <Route
-                path={CommonRouteVariants.download.route}
+                path={ROUTING_CONFIGS.download.route}
                 element={<DownloadPage />}
               />
               <Route
-                path={AuthRouteVariants.auth.route}
+                path={ROUTING_CONFIGS.auth.route}
                 element={<UserAuthPage />}
               />
               <Route
                 path="*"
-                element={
-                  <Navigate to={CommonRouteVariants.publicHomePage.route} />
-                }
+                element={<Navigate to={ROUTING_CONFIGS.publicHomePage.route} />}
               />
             </Routes>
           </Layout>
-        </Suspense>
+        </LazyLoadingProvider>
       ) : (
         <Layout>
-          <Suspense fallback={<ScreenLoading />}>
+          <LazyLoadingProvider>
             <Routes>
               <Route
-                path={CommonRouteVariants.userHomePage.route}
+                path={ROUTING_CONFIGS.userHomePage.route}
                 element={<UserProfile />}
               />
               <Route
-                path={NotesRouteVariants.activeNotes.route}
+                path={ROUTING_CONFIGS.activeNotes.route}
                 element={<NotesPage />}
               />
               <Route
-                path={NotesRouteVariants.homeNote.route}
+                path={ROUTING_CONFIGS.homeNote.route}
                 element={<NotesPage />}
               />
               <Route
-                path={NotesRouteVariants.trashNotes.route}
+                path={ROUTING_CONFIGS.trashNotes.route}
                 element={<TrashPage />}
               />
               <Route
                 path="*"
-                element={
-                  <Navigate to={CommonRouteVariants.userHomePage.route} />
-                }
+                element={<Navigate to={ROUTING_CONFIGS.userHomePage.route} />}
               />
             </Routes>
-          </Suspense>
+          </LazyLoadingProvider>
         </Layout>
       )}
     </>

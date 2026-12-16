@@ -33,8 +33,7 @@ export const createOnQueryStarted =
 
 /** The result type a request's callbacks receive (after `mapData`). */
 type MappedResult<TParams, TResponse> = TParams extends
-  | MutationRequestParams<infer R>
-  | QueryRequestParams<infer R>
+  MutationRequestParams<infer R> | QueryRequestParams<infer R>
   ? R
   : TResponse;
 

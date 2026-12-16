@@ -4,14 +4,14 @@ import {
 } from '@reduxjs/toolkit';
 import type { AnyAction } from '@reduxjs/toolkit';
 
-import { getErrorMessage } from '~constants/errors';
-import { saveLogout } from '~modules/auth/data/local/authSlice';
+import { getErrorMessage } from '@/libs/consts/errors.consts';
+import { saveLogout } from '@/store/slices/auth.slice';
 
 import { appApi } from './Apis/appApis';
 import type { ApiError } from './Apis/appApis.interfaces';
 import { SESSION_ERROR_CODES } from './Apis/baseQuery';
 import { clearAccessToken } from './Apis/tokenStore';
-import { showNotification } from './ui-slice/ui-slice';
+import { showNotification } from './slices/ui.slice';
 
 export const listenerMiddleware = createListenerMiddleware();
 

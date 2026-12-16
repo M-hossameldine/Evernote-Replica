@@ -2,8 +2,8 @@
 // RTK passes the store's AbortSignal to fetch; Node rejects jsdom's signal.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { saveLogin, saveLogout } from '~modules/auth/data/local/authSlice';
-import { notesApi } from '~modules/notes/data/remote';
+import { saveLogin, saveLogout } from '@/store/slices/auth.slice';
+import { notesApi } from '@/libs/apis/notes.apis';
 
 import {
   REFRESH_PATH,
@@ -12,7 +12,7 @@ import {
   setAccessToken,
 } from './Apis';
 import { store } from './store';
-import { hideNotification } from './ui-slice/ui-slice';
+import { hideNotification } from './slices/ui.slice';
 
 const json = (status: number, body?: unknown) =>
   new Response(body === undefined ? null : JSON.stringify(body), {

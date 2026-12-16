@@ -3,8 +3,8 @@ import { configureStore } from '@reduxjs/toolkit';
 import { appApi } from './Apis/appApis';
 import { listenerMiddleware } from './listeners';
 
-import authReducer from '../modules/auth/data/local/authSlice';
-import uiReducer from './ui-slice/ui-slice';
+import authReducer from './slices/auth.slice';
+import uiReducer from './slices/ui.slice';
 
 export const store = configureStore({
   reducer: {

@@ -1,1 +1,0 @@
-export { FeatureCarousel } from './FeatureCarousel';

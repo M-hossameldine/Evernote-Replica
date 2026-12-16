@@ -1,0 +1,41 @@
+import { useMatch } from 'react-router-dom';
+
+import { useActiveNotes } from '@/modules/notes/_hooks/use-notes';
+import { NoteEditor } from '@/modules/notes/_components/note-editor';
+import NoteEditorSidebar from '@/modules/notes/_components/note-editor-sidebar';
+import { EmptyStateIcon } from '@/components/shared/EmptyState';
+
+import { IoIosPaper } from 'react-icons/io';
+import { GiNotebook } from 'react-icons/gi';
+
+import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
+
+const NotesPage: React.FC = () => {
+  const { notes } = useActiveNotes();
+  const matchHomeNoteRoute = useMatch(ROUTING_CONFIGS.homeNote.route);
+
+  return (
+    <div className="flex">
+      {!matchHomeNoteRoute && (
+        <NoteEditorSidebar
+          notes={notes}
+          header={{ title: 'Notes', icon: IoIosPaper }}
+          emptyStateProps={{
+            icon: <EmptyStateIcon Icon={GiNotebook} />,
+            title: 'Create your first note',
+            text: '',
+            action: <NoteFallbackAction />,
+          }}
+        />
+      )}
+
+      {notes.length > 0 && <NoteEditor />}
+    </div>
+  );
+};
+
+export default NotesPage;
+
+const NoteFallbackAction: React.FC = () => {
+  return <p>Click the + New Note button in the sidebar to get started</p>;
+};
