@@ -1,4 +1,11 @@
 import React from 'react';
+import type { IconType } from 'react-icons';
+
+const EmptyStateIcon = (props: { Icon: IconType }) => {
+  const { Icon } = props;
+
+  return <Icon className="mb-12 shrink-0 text-8xl text-neutral-300" />;
+};
 
 export type EmptyStateProps = {
   title: string;
@@ -7,7 +14,7 @@ export type EmptyStateProps = {
   action?: React.ReactNode;
 };
 
-export const EmptyState = (props: EmptyStateProps): React.ReactElement => {
+const EmptyState = (props: EmptyStateProps): React.ReactElement => {
   const { title, text, icon, action } = props;
 
   return (
@@ -20,4 +27,4 @@ export const EmptyState = (props: EmptyStateProps): React.ReactElement => {
   );
 };
 
-export default EmptyState;
+export { EmptyState, EmptyStateIcon };
