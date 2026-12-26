@@ -1,6 +1,6 @@
 # Evernote Replica with React
 
-#### Demo: deployed on Vercel (link coming with the first deploy)
+#### Demo: [notes.kafrawi.dev](https://notes.kafrawi.dev/)
 
 ## Table of Contents
 
@@ -52,13 +52,15 @@ Sign-in relies on an httpOnly refresh cookie set by the API. When the app and th
 
 #### Client-Side
 
+- [Vite](https://vitejs.dev/) - Build tool for modern web development
 - [ReactJs](https://reactjs.org/) - Web FrameWork
 - [React Router Dom v.6](https://www.npmjs.com/package/react-router-dom/v/6.0.0) DOM binding for [React Router](https://reactrouter.com/)
 - [TypeScript](https://www.typescriptlang.org/) - Strongly typed programming language that build on JavaScript
+- [Zod](https://zod.dev/) - Schema validation for TypeScript
+- [React-hook-form](https://react-hook-form.com/) - Form management for React
 - [Redux](https://redux.js.org/) - State Management Library
 - [Redux-Toolkit](https://redux-toolkit.js.org/) - Efficient Redux development toolset, including RTK Query for the API
 - [Tailwind](https://tailwindcss.com/) - Utility-First CSS Framework
-- [Tailwind Elements](https://tailwind-elements.com/) - Bootstrap components recreated with Tailwind CSS.
 
 #### Server-Side
 
@@ -69,3 +71,4 @@ Sign-in relies on an httpOnly refresh cookie set by the API. When the app and th
 - [ ] Google sign-in, password reset, tags and search.
 - [ ] Add Arabic localization.
 - [ ] Add RTL support.
+- [ ] Make the app fully responsive. (Real Evernote web app is not fully responsive)

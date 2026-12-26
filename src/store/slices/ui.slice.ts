@@ -4,7 +4,6 @@ import type { PayloadAction } from '@reduxjs/toolkit';
 import type { RootState } from '@/store';
 
 interface UiSliceState {
-  isTrashBin: boolean;
   notification: {
     status: 'success' | 'error';
     message: JSX.Element | string;
@@ -12,7 +11,6 @@ interface UiSliceState {
 }
 
 const initialState: UiSliceState = {
-  isTrashBin: false,
   notification: null,
 };
 
@@ -33,23 +31,11 @@ const UiSlice = createSlice({
     hideNotification: state => {
       state.notification = null;
     },
-    activateTrashMode: state => {
-      state.isTrashBin = true;
-    },
-    deactivateTrashMode: state => {
-      state.isTrashBin = false;
-    },
   },
 });
 
-export const {
-  showNotification,
-  hideNotification,
-  activateTrashMode,
-  deactivateTrashMode,
-} = UiSlice.actions;
+export const { showNotification, hideNotification } = UiSlice.actions;
 
-export const selectTrashMode = (state: RootState) => state.ui.isTrashBin;
 export const selectNotification = (state: RootState) => state.ui.notification;
 
 export default UiSlice.reducer;
