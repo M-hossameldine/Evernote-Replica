@@ -1,6 +1,7 @@
 import type { IconType } from 'react-icons';
+import { Link } from 'react-router-dom';
 
-import { TextLink } from '@/components/shared/Links';
+import { Button } from '@/components/ui/button';
 
 interface RowCardProps {
   cardImg: { img: string; altText: string };
@@ -55,13 +56,17 @@ const RowCard = (props: RowCardProps): React.ReactElement => {
           <p className="mt-3 text-lg sm:mt-5 sm:text-2xl">{description}</p>
         </div>
 
-        <TextLink
-          text={callToAction.text}
-          className="flex flex-row items-center gap-1 text-base font-bold tracking-wider text-green-550 uppercase hover:text-green-500"
-          route={callToAction.route}
-          underline={false}
-          icon={{ Icon: callToAction.icon.Icon, iconStyle: 'mt-1' }}
-        />
+        <Button
+          asChild
+          variant="link"
+          size="inline"
+          className="self-start font-bold tracking-wider uppercase hover:text-green-500"
+        >
+          <Link to={callToAction.route}>
+            {callToAction.text}
+            <callToAction.icon.Icon className="mt-1" />
+          </Link>
+        </Button>
       </div>
     </div>
   );

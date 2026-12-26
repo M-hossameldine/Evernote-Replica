@@ -6,9 +6,9 @@ export const AddNewNoteTab: React.FC = () => {
   return (
     <AddNoteWrapper
       aria-label="New Note"
-      className="flex aspect-square w-8 cursor-pointer items-center justify-center overflow-hidden rounded-3xl bg-green-550 py-[6px] text-white hover:opacity-90 lg:aspect-auto lg:w-auto lg:justify-start lg:px-2"
+      className="flex size-8 gap-0 overflow-hidden rounded-3xl p-0 text-base font-normal hover:bg-primary hover:opacity-90 lg:h-9 lg:w-auto lg:justify-start lg:px-2"
     >
-      <BsPlus className="shrink-0 text-2xl lg:mx-[unset]" />
+      <BsPlus className="size-6" />
       <span className="hidden lg:block">New</span>
     </AddNoteWrapper>
   );

@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button';
+
 import { RiHomeGearFill } from 'react-icons/ri';
 
 export const HomePrivateHeader: React.FC = () => {
@@ -19,10 +21,13 @@ export const HomePrivateHeader: React.FC = () => {
       <nav className="flex items-center justify-evenly gap-4 text-neutral-100">
         <p className="text-xl">Good {greeting}!</p>
         <small className="ml-auto uppercase"> {todayTimestamp}</small>
-        <button className="flex items-center gap-1 rounded-sm bg-neutral-100 px-2 py-1 text-neutral-800">
-          <RiHomeGearFill size="20" className="shrink-0" />
+        <Button
+          variant="secondary"
+          className="h-7 gap-1 px-2 font-normal text-neutral-800"
+        >
+          <RiHomeGearFill className="size-5" />
           <span className="hidden text-sm md:block">Customize</span>
-        </button>
+        </Button>
       </nav>
     </header>
   );

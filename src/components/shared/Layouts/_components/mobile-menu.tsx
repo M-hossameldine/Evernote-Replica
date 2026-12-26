@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 import ExcludeEventWrapper from '@/components/shared/ExcludeEventWrapper';
-import { GhostLink } from '@/components/shared/Links';
+import { Button } from '@/components/ui/button';
 
 import HorizontalLogo from '@/assets/images/logo/horizontal-logo.svg';
 import { GrClose } from 'react-icons/gr';
@@ -63,18 +63,19 @@ export const MobileMenu = (props: PropsType): React.ReactElement => {
 
               {/* download App */}
               <li>
-                <GhostLink
-                  text="Download"
-                  colors={{
-                    textClr: 'text-green-550',
-                    textHoverClr: 'text-green-450',
-                    borderClr: 'border-green-550',
-                    borderHoverClr: 'border-green-450',
-                  }}
-                  className="mx-auto mt-12 px-[5em] text-sm font-semibold"
-                  route={ROUTING_CONFIGS.download.pathname()}
-                  onClick={props.onClose}
-                />
+                <Button
+                  asChild
+                  variant="brand-outline"
+                  size="cta"
+                  className="mx-auto mt-12 flex w-fit px-[5em] py-[0.5em] text-sm"
+                >
+                  <Link
+                    to={ROUTING_CONFIGS.download.pathname()}
+                    onClick={props.onClose}
+                  >
+                    Download
+                  </Link>
+                </Button>
               </li>
             </ul>
           </nav>

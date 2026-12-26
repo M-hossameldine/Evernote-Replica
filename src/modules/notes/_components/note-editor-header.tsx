@@ -1,3 +1,5 @@
+import { Button } from '@/components/ui/button';
+
 import { NoteActionsDropdown } from './note-actions-dropdown';
 import type { NoteActionsDropdownProps } from './note-actions-dropdown';
 
@@ -11,9 +13,9 @@ export const NoteEditorHeader = ({
       <div className="flex items-center">
         <p>{isTrashItem ? 'Trash' : ''}</p>
         <p className="ml-auto pr-6 text-sm">Only you</p>
-        <button className="mr-2 rounded-sm bg-green-550 px-4 py-2 text-sm text-white hover:bg-green-700">
+        <Button size="lg" className="mr-2 px-4 font-normal hover:bg-green-700">
           Share
-        </button>
+        </Button>
         <NoteActionsDropdown
           noteId={noteId}
           isTrashItem={isTrashItem}

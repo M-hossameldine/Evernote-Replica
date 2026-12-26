@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-import { GhostLink } from '@/components/shared/Links';
+import { Button } from '@/components/ui/button';
 
 import { FaBars } from 'react-icons/fa';
 import HorizontalLogo from '@/assets/images/logo/horizontal-logo.svg';
@@ -31,20 +31,24 @@ export const DesktopMenu = (props: Props): React.ReactElement => {
           >
             Log In
           </Link>
-          <GhostLink
-            text="Download"
-            route={ROUTING_CONFIGS.download.pathname()}
-            colors={{
-              textClr: 'text-green-550',
-              textHoverClr: 'text-green-450',
-              borderClr: 'border-green-550',
-              borderHoverClr: 'border-green-450',
-            }}
-          />
+          <Button
+            asChild
+            variant="brand-outline"
+            size="cta"
+            className="px-[4em] py-[0.5em] font-normal"
+          >
+            <Link to={ROUTING_CONFIGS.download.pathname()}>Download</Link>
+          </Button>
         </ul>
-        <button onClick={props.onShowMenu}>
-          <FaBars className="shrink-0 text-2xl lg:hidden" />
-        </button>
+        <Button
+          variant="ghost"
+          size="icon-lg"
+          aria-label="Open menu"
+          className="-mr-1.5 lg:hidden"
+          onClick={props.onShowMenu}
+        >
+          <FaBars className="size-6" />
+        </Button>
       </nav>
     </div>
   );

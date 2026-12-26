@@ -1,8 +1,8 @@
+import { Link } from 'react-router-dom';
+
 import { FooterLegalData } from '../_constants/footer.consts';
 
 import ElephantLogoImg from '@/assets/images/logo/elephant-logo-icon.svg';
-
-import { TextLink } from '@/components/shared/Links';
 
 import FooterSocialIcons from './footer-social-icons';
 
@@ -29,7 +29,9 @@ export const FooterInfoRow: React.FC = () => {
         <ul className="flex w-full justify-between gap-8 sm:w-auto">
           {FooterLegalData.map((link, index) => (
             <li key={index} className="hover:text-neutral-800">
-              <TextLink text={link.text} route={link.route} underline={false} />
+              <Link to={link.route} className="block">
+                {link.text}
+              </Link>
             </li>
           ))}
         </ul>

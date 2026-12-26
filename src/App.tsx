@@ -11,7 +11,7 @@ import { LazyLoadingProvider } from '@/components/providers/lazy-loading.provide
 import { UserLayout } from '@/components/shared/Layouts/user-layout';
 import { GuestLayout } from '@/components/shared/Layouts/guest-layout';
 import { NotificationToaster } from '@/components/shared/notification-toaster';
-import { ScreenLoading } from '@/components/shared/Loading';
+import { ScreenLoading } from '@/components/shared/screen-loading';
 
 import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 

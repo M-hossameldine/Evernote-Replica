@@ -4,7 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useActiveNotes } from '@/modules/notes/_hooks/use-notes';
 import { useAddNote } from '@/modules/notes/_hooks/use-add-note';
 
-import Card from '@/components/shared/Cards/Card';
+import { Card, CardContent } from '@/components/ui/card';
 import DropdownMenu from '@/components/shared/DropdownMenu';
 import { type SubmenuFunctionItemProps } from '@/components/shared/DropdownMenu/SubmenuFunctionItem';
 import { AddNoteWrapper } from '@/components/modules/notes/add-note-wrapper';
@@ -15,6 +15,7 @@ import { MdPostAdd } from 'react-icons/md';
 import { IoIosArrowForward, IoIosMore } from 'react-icons/io';
 
 import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
+import { cn } from '@/libs/utils/cn';
 
 type NotesWidgetProps = { className?: string };
 
@@ -44,10 +45,13 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
     },
   ];
 
-  const notesWidgetClasses = props.className ? props.className : '';
-
   return (
-    <Card className={` ${notesWidgetClasses} overflow-hidden`}>
+    <Card
+      className={cn(
+        'gap-0 rounded-lg py-0 text-base shadow-even-2 ring-0',
+        props.className
+      )}
+    >
       {addNoteLoading && <AddNoteLoading />}
 
       <header className="flex items-center p-2">
@@ -62,8 +66,13 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
           />
         </Link>
 
-        <AddNoteWrapper className="ml-auto rounded-sm p-1 hover:bg-neutral-100">
-          <MdPostAdd size="20" className="shrink-0 text-neutral-600" />
+        <AddNoteWrapper
+          variant="ghost"
+          size="icon-sm"
+          aria-label="New note"
+          className="ml-auto rounded-sm text-neutral-600"
+        >
+          <MdPostAdd className="size-5" />
         </AddNoteWrapper>
 
         <DropdownMenu
@@ -78,7 +87,7 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
       </header>
 
       {/* notes list */}
-      <div className="scrollbar-box overflow-hidden overflow-x-scroll p-3">
+      <CardContent className="scrollbar-box overflow-hidden overflow-x-scroll p-3">
         <ul className="flex gap-3">
           {notes.map(note => (
             <li key={note.id} className="min-w-44 rounded-md shadow-even-1">
@@ -90,7 +99,7 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
             </li>
           ))}
         </ul>
-      </div>
+      </CardContent>
     </Card>
   );
 };

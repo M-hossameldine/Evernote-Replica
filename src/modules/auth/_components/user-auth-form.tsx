@@ -14,8 +14,8 @@ import {
 import { getFieldErrors } from '@/store/Apis/apiErrors';
 import type { ApiError } from '@/store/Apis/appApis.interfaces';
 
-import { TextLink } from '@/components/shared/Links';
-import { DefaultSpinner } from '@/components/shared/Loading';
+import { Button } from '@/components/ui/button';
+import { Spinner } from '@/components/ui/spinner';
 
 import VerticalLogo from '@/assets/images/logo/vertical-logo.svg';
 
@@ -212,22 +212,24 @@ export const UserAuthForm: React.FC = () => {
         />
 
         {/* Call to action */}
-        <button
+        <Button
           type={isLoading ? 'button' : 'submit'}
           aria-label={'Form Submit'}
-          className="flex items-center justify-center rounded-sm border-0 bg-green-500 px-6 py-2 text-lg text-white hover:bg-green-600 focus:outline-hidden"
+          className="h-11 bg-green-500 px-6 text-lg font-normal hover:bg-green-600"
         >
           {!isLoading && (!isLogin ? 'Sign up' : 'Sign in')}
-          {isLoading && <DefaultSpinner borderColor="border-white" />}
-        </button>
+          {isLoading && <Spinner className="size-6" />}
+        </Button>
 
         {isLogin && (
-          <TextLink
-            route=""
-            text="Forgot Password?"
-            underline={false}
-            className="mx-auto mt-4 table text-sm text-green-600"
-          />
+          <Button
+            asChild
+            variant="link"
+            size="inline"
+            className="mx-auto mt-4 text-sm text-green-600"
+          >
+            <Link to="">Forgot Password?</Link>
+          </Button>
         )}
 
         {/* Terms & Privacy */}
@@ -257,14 +259,20 @@ export const UserAuthForm: React.FC = () => {
             {isLogin ? "Don't have an account?" : 'Already have an account?'}
           </p>
 
-          <TextLink
-            text={isLogin ? 'Create account' : 'Sign in'}
-            route={ROUTING_CONFIGS.auth.pathname({
-              authMode: isLogin ? AuthMode.REGISTER : AuthMode.LOGIN,
-            })}
-            className="inline-flex text-base text-green-600"
-            underline={false}
-          />
+          <Button
+            asChild
+            variant="link"
+            size="inline"
+            className="text-green-600"
+          >
+            <Link
+              to={ROUTING_CONFIGS.auth.pathname({
+                authMode: isLogin ? AuthMode.REGISTER : AuthMode.LOGIN,
+              })}
+            >
+              {isLogin ? 'Create account' : 'Sign in'}
+            </Link>
+          </Button>
         </div>
       </div>
     </form>

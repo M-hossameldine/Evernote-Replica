@@ -1,9 +1,11 @@
+import { Link } from 'react-router-dom';
+
 import { HeroSection } from './_components/hero-section';
 import { PricingPlans } from './_components/pricing-plans';
 import { ProductFeatures } from './_components/product-features';
 import { Footer } from './_components/footer-section';
 import { TestimonialSection } from './_components/testimonial-section';
-import { TextLink } from '@/components/shared/Links';
+import { Button } from '@/components/ui/button';
 import SimpleFeatureBlock from './_components/simple-feature-block';
 import { FeatureCarousel } from './_components/feature-carousel';
 
@@ -102,16 +104,17 @@ const PublicHomePage: React.FC = () => {
             or boost workplace productivity, Evernote has the right plan for
             you.
           </p>
-          <TextLink
-            text="Compare Plans"
-            route=""
-            icon={{
-              Icon: IoIosArrowRoundForward,
-              iconStyle: 'mt-1 text-xl',
-            }}
-            className="jus mx-auto inline-flex w-auto items-center text-lg font-bold tracking-wider text-green-600 uppercase"
-            underline={false}
-          />
+          <Button
+            asChild
+            variant="link"
+            size="inline"
+            className="text-lg font-bold tracking-wider text-green-600 uppercase"
+          >
+            <Link to="">
+              Compare Plans
+              <IoIosArrowRoundForward className="mt-1 size-5" />
+            </Link>
+          </Button>
         </div>
         <PricingPlans className="flex flex-col items-start gap-8 md:flex-row md:gap-6 lg:gap-8" />
       </section>
