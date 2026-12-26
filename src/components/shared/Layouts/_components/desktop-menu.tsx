@@ -2,15 +2,14 @@ import { Link } from 'react-router-dom';
 
 import { Button } from '@/components/ui/button';
 
-import { FaBars } from 'react-icons/fa';
+import { MobileMenu } from './mobile-menu';
+
 import HorizontalLogo from '@/assets/images/logo/horizontal-logo.svg';
 
 import { AuthMode } from '@/libs/consts/auth.consts';
 import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 
-type Props = { onShowMenu: () => void };
-
-export const DesktopMenu = (props: Props): React.ReactElement => {
+export const DesktopMenu = (): React.ReactElement => {
   return (
     <div className="container mx-auto flex max-w-300 items-center p-5">
       <Link
@@ -40,15 +39,7 @@ export const DesktopMenu = (props: Props): React.ReactElement => {
             <Link to={ROUTING_CONFIGS.download.pathname()}>Download</Link>
           </Button>
         </ul>
-        <Button
-          variant="ghost"
-          size="icon-lg"
-          aria-label="Open menu"
-          className="-mr-1.5 lg:hidden"
-          onClick={props.onShowMenu}
-        >
-          <FaBars className="size-6" />
-        </Button>
+        <MobileMenu className="-mr-1.5 lg:hidden" />
       </nav>
     </div>
   );

@@ -6,7 +6,6 @@ import {
   useTrashNotes,
 } from '@/modules/notes/_hooks/use-notes';
 
-import DropdownList from '@/components/shared/Dropdown';
 import SideNavTab from './side-nav-tab';
 
 import { SidebarConfigs } from '@/libs/consts/sidebar-configs.consts';
@@ -41,7 +40,6 @@ export const SideNavTabs: React.FC = () => {
           isActive={isActiveTab(route.id)}
         />
       ))}
-      <DropdownList />
     </ul>
   );
 };
