@@ -6,8 +6,8 @@ import { patchCachedActiveNote } from '@/libs/apis/notes.apis';
 import { useNoteAutosave } from '@/modules/notes/_hooks/use-note-auto-save';
 import { useNoteById } from '@/modules/notes/_hooks/use-notes';
 
-import { AutoGrowingTextArea } from '@/components/shared/FormInputs';
 import { NoteEditorHeader } from './note-editor-header';
+import { NoteTextarea } from './note-textarea';
 
 import type { Note } from '@/libs/types/notes.types';
 
@@ -66,24 +66,26 @@ const NoteEditorBody = ({ note }: NoteEditorBodyProps) => {
         }}
         role="presentation"
       >
-        <AutoGrowingTextArea
-          className="mb-4"
-          value={draft.title}
-          placeholder="Title"
-          onChange={changeHandler('title')}
-          inputClassName={
-            'text-3xl font-semibold text-neutral-700 placeholder:text-3xl placeholder:font-semibold'
-          }
-          autoGrowClassName="text-3xl"
-          readonly={isTrashItem}
-        />
+        <div className="mb-4">
+          <NoteTextarea
+            name="title"
+            aria-label="Title"
+            value={draft.title}
+            placeholder="Title"
+            onChange={changeHandler('title')}
+            className="text-3xl font-semibold text-neutral-700"
+            readOnly={isTrashItem}
+          />
+        </div>
 
-        <AutoGrowingTextArea
+        <NoteTextarea
+          name="text"
+          aria-label="Note"
           value={draft.text}
           placeholder={isTrashItem ? '' : 'Start writing'}
           onChange={changeHandler('text')}
-          inputClassName={'text-neutral-800'}
-          readonly={isTrashItem}
+          className="text-neutral-800"
+          readOnly={isTrashItem}
         />
       </div>
     </div>
