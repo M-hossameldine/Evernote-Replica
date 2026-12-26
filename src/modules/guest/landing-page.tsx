@@ -40,7 +40,7 @@ const PublicHomePage: React.FC = () => {
                 authMode: AuthMode.LOGIN,
               }),
               className:
-                'font-semibold text-lg text-neutral-500 hover:text-green-450',
+                'font-semibold text-lg text-neutral-500 hover:text-primary-hover',
             },
           ]}
         />
@@ -98,7 +98,7 @@ const PublicHomePage: React.FC = () => {
             asChild
             variant="link"
             size="inline"
-            className="text-lg font-bold tracking-wider text-green-600 uppercase"
+            className="text-lg font-bold tracking-wider text-primary uppercase"
           >
             <Link to="">
               Compare Plans

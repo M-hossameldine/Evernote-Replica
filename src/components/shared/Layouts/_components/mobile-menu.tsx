@@ -65,13 +65,13 @@ export const MobileMenu = ({ className }: PropsType): React.ReactElement => {
         </div>
         <nav>
           <ul className="font-bold uppercase">
-            <li className="border-b border-neutral-100 py-4 text-sm text-neutral-700 hover:text-green-550">
+            <li className="border-b border-neutral-100 py-4 text-sm text-neutral-700 hover:text-primary">
               <SheetClose asChild>
                 <Link
                   to={ROUTING_CONFIGS.auth.pathname({
                     authMode: AuthMode.LOGIN,
                   })}
-                  className="mr-5 font-bold text-neutral-700 hover:text-green-550"
+                  className="mr-5 font-bold text-neutral-700 hover:text-primary"
                 >
                   Log In
                 </Link>

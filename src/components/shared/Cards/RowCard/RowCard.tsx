@@ -60,7 +60,7 @@ const RowCard = (props: RowCardProps): React.ReactElement => {
           asChild
           variant="link"
           size="inline"
-          className="self-start font-bold tracking-wider uppercase hover:text-green-500"
+          className="self-start font-bold tracking-wider uppercase hover:text-primary-hover"
         >
           <Link to={callToAction.route}>
             {callToAction.text}

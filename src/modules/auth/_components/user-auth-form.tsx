@@ -177,7 +177,7 @@ export const UserAuthForm: React.FC = () => {
         {/* Call to action */}
         <Button
           type={isLoading ? 'button' : 'submit'}
-          className="h-11 bg-green-500 px-6 text-lg font-normal hover:bg-green-600"
+          className="h-11 px-6 text-lg font-normal"
         >
           {!isLoading && (!isLogin ? 'Sign up' : 'Sign in')}
           {isLoading && <Spinner className="size-6" />}
@@ -188,7 +188,7 @@ export const UserAuthForm: React.FC = () => {
             asChild
             variant="link"
             size="inline"
-            className="mx-auto mt-4 text-sm text-green-600"
+            className="mx-auto mt-4 text-sm text-primary"
           >
             <Link to="">Forgot Password?</Link>
           </Button>
@@ -202,7 +202,7 @@ export const UserAuthForm: React.FC = () => {
               type="button"
               variant="link"
               size="inline"
-              className="text-xs text-green-600"
+              className="text-xs text-primary"
             >
               Terms of Service
             </Button>{' '}
@@ -211,7 +211,7 @@ export const UserAuthForm: React.FC = () => {
               type="button"
               variant="link"
               size="inline"
-              className="text-xs text-green-600"
+              className="text-xs text-primary"
             >
               Privacy Policy
             </Button>
@@ -224,12 +224,7 @@ export const UserAuthForm: React.FC = () => {
             {isLogin ? "Don't have an account?" : 'Already have an account?'}
           </p>
 
-          <Button
-            asChild
-            variant="link"
-            size="inline"
-            className="text-green-600"
-          >
+          <Button asChild variant="link" size="inline" className="text-primary">
             <Link
               to={ROUTING_CONFIGS.auth.pathname({
                 authMode: isLogin ? AuthMode.REGISTER : AuthMode.LOGIN,

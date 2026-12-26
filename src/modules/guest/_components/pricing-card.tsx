@@ -25,7 +25,7 @@ export const PriceCard = (props: PricingPlanProps): React.ReactElement => {
           className="mb-2 flex items-start font-normal tracking-tight"
         >
           <span
-            className={`mr-2 inline-flex shrink-0 items-center justify-center text-green-600`}
+            className={`mr-2 inline-flex shrink-0 items-center justify-center text-primary`}
           >
             {cardIndex !== 0 && featureIndex === 0 ? (
               <FeatureArrowIcon />
@@ -70,11 +70,8 @@ export const PriceCard = (props: PricingPlanProps): React.ReactElement => {
 const FeatureArrowIcon: React.FC = () => {
   return (
     <>
-      <IoIosArrowRoundUp className="text-green-600 md:hidden" size="28" />
-      <IoIosArrowRoundBack
-        className="hidden text-green-600 md:block"
-        size="28"
-      />
+      <IoIosArrowRoundUp className="text-primary md:hidden" size="28" />
+      <IoIosArrowRoundBack className="hidden text-primary md:block" size="28" />
     </>
   );
 };

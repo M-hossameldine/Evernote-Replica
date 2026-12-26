@@ -13,7 +13,7 @@ export const NoteEditorHeader = ({
       <div className="flex items-center">
         <p>{isTrashItem ? 'Trash' : ''}</p>
         <p className="ml-auto pr-6 text-sm">Only you</p>
-        <Button size="lg" className="mr-2 px-4 font-normal hover:bg-green-700">
+        <Button size="lg" className="mr-2 px-4 font-normal">
           Share
         </Button>
         <NoteActionsDropdown

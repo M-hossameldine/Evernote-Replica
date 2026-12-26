@@ -11,7 +11,7 @@ export const FooterInfoRow: React.FC = () => {
     <div>
       {/* Social Media Row */}
       <div className="mb-14 flex justify-between border-b-2 border-b-neutral-200 pb-24 sm:mb-10 sm:pb-10">
-        <p className="hidden text-sm font-semibold tracking-wider text-green-600 sm:block">
+        <p className="hidden text-sm font-semibold tracking-wider text-primary sm:block">
           Evernote
         </p>
 

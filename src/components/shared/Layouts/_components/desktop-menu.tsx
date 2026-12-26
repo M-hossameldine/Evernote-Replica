@@ -26,7 +26,7 @@ export const DesktopMenu = (): React.ReactElement => {
         <ul className="hidden items-center gap-3 lg:flex">
           <Link
             to={ROUTING_CONFIGS.auth.pathname({ authMode: AuthMode.LOGIN })}
-            className="text-lg font-semibold text-neutral-700 hover:text-green-600"
+            className="text-lg font-semibold text-neutral-700 hover:text-primary"
           >
             Log In
           </Link>

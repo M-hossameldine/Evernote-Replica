@@ -14,7 +14,7 @@ export const ScreenLoading = ({ className }: ScreenLoadingProps) => {
         className
       )}
     >
-      <Spinner className="size-12 text-green-600" />
+      <Spinner className="size-12 text-primary" />
     </div>
   );
 };

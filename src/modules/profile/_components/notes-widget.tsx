@@ -50,7 +50,7 @@ export const NotesWidget = (props: NotesWidgetProps): React.ReactElement => {
           Notes
           <IoIosArrowForward
             size="14"
-            className="mx-2 my-auto shrink-0 text-green-500"
+            className="mx-2 my-auto shrink-0 text-primary"
           />
         </Link>
 

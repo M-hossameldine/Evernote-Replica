@@ -15,10 +15,7 @@ export const FooterColumn = (props: FooterColumnProps): React.ReactElement => {
       <ul className="flex flex-col items-start">
         {featuresData.map((feature, index) => (
           <li key={index + feature.text}>
-            <Link
-              to={feature.route}
-              className="mb-6 block hover:text-green-600"
-            >
+            <Link to={feature.route} className="mb-6 block hover:text-primary">
               {feature.text}
             </Link>
           </li>
