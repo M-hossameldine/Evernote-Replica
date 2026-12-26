@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 
-import { ScreenLoading } from '@/components/shared/Loading';
+import { ScreenLoading } from '@/components/shared/screen-loading';
 
 type LazyLoadingProviderProps = {
   children: React.ReactNode;

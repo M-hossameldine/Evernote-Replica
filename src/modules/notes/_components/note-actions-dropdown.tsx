@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import {
   useMoveNoteToTrashMutation,
@@ -6,10 +6,18 @@ import {
   useDeleteNotePermanentlyMutation,
 } from '@/libs/apis/notes.apis';
 
-import ExcludeEventWrapper from '@/components/shared/ExcludeEventWrapper';
-import NoteActionsDropdownItem from './note-actions-dropdown-item';
+import { ConfirmDialog } from '@/components/shared/confirm-dialog';
+import { Button } from '@/components/ui/button';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 
 import { IoIosMore } from 'react-icons/io';
+
+const itemClassName = 'py-1 font-normal';
 
 export type NoteActionsDropdownProps = {
   noteId: string;
@@ -23,18 +31,11 @@ export const NoteActionsDropdown = ({
   isTrashItem,
   onBeforeAction,
 }: NoteActionsDropdownProps) => {
-  const [isExpanded, setIsExpanded] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   const [moveNoteToTrash] = useMoveNoteToTrashMutation();
   const [restoreNote] = useRestoreNoteMutation();
   const [deleteNotePermanently] = useDeleteNotePermanentlyMutation();
-
-  const toggleDropdownHandler = () => {
-    setIsExpanded(prevState => !prevState);
-  };
-
-  const hideDropdownHandler = () => {
-    setIsExpanded(false);
-  };
 
   // The note stays open: the editor reads its new `status` from the cache.
   const moveToTrashHandler = async () => {
@@ -53,45 +54,58 @@ export const NoteActionsDropdown = ({
     deleteNotePermanently({ extraParams: { noteId } });
   };
 
-  const actionsList = !isTrashItem ? (
-    <NoteActionsDropdownItem
-      text="Move To Trash"
-      toggleDropdown={toggleDropdownHandler}
-      onClick={moveToTrashHandler}
-    />
-  ) : (
+  return (
     <>
-      <NoteActionsDropdownItem
-        text="Restore note"
-        toggleDropdown={toggleDropdownHandler}
-        onClick={restoreNoteHandler}
-      />
-      <NoteActionsDropdownItem
-        text="Delete permanently"
-        toggleDropdown={toggleDropdownHandler}
-        onClick={deleteNotePermanentlyHandler}
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            ref={triggerRef}
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Note actions"
+            className="-mx-1 rounded-sm text-neutral-500 hover:bg-neutral-200"
+          >
+            <IoIosMore className="size-5" />
+          </Button>
+        </DropdownMenuTrigger>
+
+        <DropdownMenuContent align="end" className="px-2">
+          {isTrashItem ? (
+            <>
+              <DropdownMenuItem
+                className={itemClassName}
+                onSelect={restoreNoteHandler}
+              >
+                Restore note
+              </DropdownMenuItem>
+              <DropdownMenuItem
+                className={itemClassName}
+                onSelect={() => setIsConfirmingDelete(true)}
+              >
+                Delete permanently
+              </DropdownMenuItem>
+            </>
+          ) : (
+            <DropdownMenuItem
+              className={itemClassName}
+              onSelect={moveToTrashHandler}
+            >
+              Move To Trash
+            </DropdownMenuItem>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      {/* Outside the menu, which unmounts its content when it closes. */}
+      <ConfirmDialog
+        open={isConfirmingDelete}
+        onOpenChange={setIsConfirmingDelete}
+        returnFocusRef={triggerRef}
+        title="Delete note permanently?"
+        description="You won't be able to restore it."
+        confirmText="Delete"
+        onConfirm={deleteNotePermanentlyHandler}
       />
     </>
-  );
-
-  return (
-    <ExcludeEventWrapper listenerHandler={hideDropdownHandler}>
-      <div className="relative">
-        <button
-          className="m-0 p-0 text-neutral-500"
-          onClick={toggleDropdownHandler}
-        >
-          <IoIosMore className="shrink-0 text-xl" />
-        </button>
-
-        <div
-          className={`absolute top-[150%] right-0 z-10 rounded-sm bg-white p-2 text-sm whitespace-nowrap shadow-even-2 ${
-            isExpanded ? 'scale-100' : 'scale-0'
-          }`}
-        >
-          {actionsList}
-        </div>
-      </div>
-    </ExcludeEventWrapper>
   );
 };

@@ -1,86 +1,100 @@
 import { Link } from 'react-router-dom';
 
-import ExcludeEventWrapper from '@/components/shared/ExcludeEventWrapper';
-import { GhostLink } from '@/components/shared/Links';
+import { Button } from '@/components/ui/button';
+import {
+  Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet';
 
 import HorizontalLogo from '@/assets/images/logo/horizontal-logo.svg';
+import { FaBars } from 'react-icons/fa';
 import { GrClose } from 'react-icons/gr';
 
 import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 import { AuthMode } from '@/libs/consts/auth.consts';
 
 type PropsType = {
-  onClose: () => void;
+  /** Styles the button that opens the menu. */
   className?: string;
-  showMenu: boolean;
 };
 
-export const MobileMenu = (props: PropsType): React.ReactElement => {
-  const { onClose, className, showMenu } = props;
-
-  const outsideClickHandler = () => {
-    onClose();
-  };
-
-  const menuClasses = `
-    fixed top-0 left-0 w-full bg-black/70  
-    transition-all duration-300 ease-in  
-    ${showMenu ? ' z-10 opacity-100 ' : ' z-[-2] opacity-0 '} 
-    ${className ? className : ''}
-  `;
-
+/** The guest navigation on small screens: a menu button and its side panel. */
+export const MobileMenu = ({ className }: PropsType): React.ReactElement => {
   return (
-    <div className={menuClasses}>
-      {showMenu && (
-        <ExcludeEventWrapper
-          listenerHandler={outsideClickHandler}
-          className="ml-auto h-screen w-full max-w-104 bg-white p-5"
+    <Sheet>
+      <SheetTrigger asChild>
+        <Button
+          variant="ghost"
+          size="icon-lg"
+          aria-label="Open menu"
+          className={className}
         >
-          <div className="mb-5 flex items-center justify-between md:mb-0">
+          <FaBars className="size-6" />
+        </Button>
+      </SheetTrigger>
+
+      <SheetContent
+        aria-describedby={undefined}
+        showCloseButton={false}
+        className="gap-0 p-5 data-[side=right]:w-full data-[side=right]:border-l-0 data-[side=right]:sm:max-w-104"
+      >
+        <SheetTitle className="sr-only">Menu</SheetTitle>
+
+        <div className="mb-5 flex items-center justify-between md:mb-0">
+          <SheetClose asChild>
             <Link
               to={ROUTING_CONFIGS.publicHomePage.pathname()}
               className="font-medium xs:hidden"
             >
               <img src={HorizontalLogo} alt="Evernote logo" />
             </Link>
-            {/* close Button */}
-            <button className="ml-auto" onClick={() => props.onClose()}>
-              <GrClose className="shrink-0 text-2xl" />
-            </button>
-          </div>
-          <nav>
-            <ul className="font-bold uppercase">
-              <li className="border-b border-neutral-100 py-4 text-sm text-neutral-700 hover:text-green-550">
+          </SheetClose>
+          <SheetClose asChild>
+            <Button
+              variant="ghost"
+              size="icon-lg"
+              aria-label="Close menu"
+              className="-mr-1.5 ml-auto"
+            >
+              <GrClose className="size-6" />
+            </Button>
+          </SheetClose>
+        </div>
+        <nav>
+          <ul className="font-bold uppercase">
+            <li className="border-b border-neutral-100 py-4 text-sm text-neutral-700 hover:text-primary">
+              <SheetClose asChild>
                 <Link
                   to={ROUTING_CONFIGS.auth.pathname({
                     authMode: AuthMode.LOGIN,
                   })}
-                  className="mr-5 font-bold text-neutral-700 hover:text-green-550"
+                  className="mr-5 font-bold text-neutral-700 hover:text-primary"
                 >
                   Log In
                 </Link>
-              </li>
+              </SheetClose>
+            </li>
 
-              {/* download App */}
-              <li>
-                <GhostLink
-                  text="Download"
-                  colors={{
-                    textClr: 'text-green-550',
-                    textHoverClr: 'text-green-450',
-                    borderClr: 'border-green-550',
-                    borderHoverClr: 'border-green-450',
-                  }}
-                  className="mx-auto mt-12 px-[5em] text-sm font-semibold"
-                  route={ROUTING_CONFIGS.download.pathname()}
-                  onClick={props.onClose}
-                />
-              </li>
-            </ul>
-          </nav>
-        </ExcludeEventWrapper>
-      )}
-    </div>
+            {/* download App */}
+            <li>
+              <Button
+                asChild
+                variant="brand-outline"
+                size="cta"
+                className="mx-auto mt-12 flex w-fit px-[5em] py-[0.5em] text-sm"
+              >
+                <SheetClose asChild>
+                  <Link to={ROUTING_CONFIGS.download.pathname()}>Download</Link>
+                </SheetClose>
+              </Button>
+            </li>
+          </ul>
+        </nav>
+      </SheetContent>
+    </Sheet>
   );
 };
 

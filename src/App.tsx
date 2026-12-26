@@ -10,8 +10,8 @@ import {
 import { LazyLoadingProvider } from '@/components/providers/lazy-loading.provider';
 import { UserLayout } from '@/components/shared/Layouts/user-layout';
 import { GuestLayout } from '@/components/shared/Layouts/guest-layout';
-import Notification from '@/components/shared/Notification';
-import { ScreenLoading } from '@/components/shared/Loading';
+import { NotificationToaster } from '@/components/shared/notification-toaster';
+import { ScreenLoading } from '@/components/shared/screen-loading';
 
 import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 
@@ -40,7 +40,7 @@ function App() {
 
   return (
     <>
-      <Notification />
+      <NotificationToaster />
 
       {initialLoading ? (
         <ScreenLoading />

@@ -1,9 +1,12 @@
 import type { PricePlanCardData } from '@/modules/guest/_constants/price-plan.consts';
 
+import { Link } from 'react-router-dom';
+
 import { BiCheck } from 'react-icons/bi';
 import { IoIosArrowRoundBack, IoIosArrowRoundUp } from 'react-icons/io';
 
-import { ContainedLink } from '@/components/shared/Links';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
 
 type PricingPlanProps = {
   cardData: PricePlanCardData;
@@ -22,7 +25,7 @@ export const PriceCard = (props: PricingPlanProps): React.ReactElement => {
           className="mb-2 flex items-start font-normal tracking-tight"
         >
           <span
-            className={`mr-2 inline-flex shrink-0 items-center justify-center text-green-600`}
+            className={`mr-2 inline-flex shrink-0 items-center justify-center text-primary`}
           >
             {cardIndex !== 0 && featureIndex === 0 ? (
               <FeatureArrowIcon />
@@ -37,8 +40,8 @@ export const PriceCard = (props: PricingPlanProps): React.ReactElement => {
   );
 
   return (
-    <div className="w-full rounded-xl bg-neutral-100 p-4">
-      <div>
+    <Card className="w-full bg-neutral-100 text-base ring-0">
+      <CardContent>
         <h2 className="mb-4">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="text-2xl font-semibold tracking-widest uppercase">
@@ -56,24 +59,19 @@ export const PriceCard = (props: PricingPlanProps): React.ReactElement => {
         </h2>
         <p className="mt-6 mb-3 text-lg font-semibold tracking-wider">{note}</p>
         {featureList}
-        <ContainedLink
-          text={callToAction.text}
-          route={callToAction.route}
-          className="mt-4 w-full bg-green-500 text-center font-semibold text-white hover:bg-green-450"
-        />
-      </div>
-    </div>
+        <Button asChild size="cta" className="mt-4 flex w-full">
+          <Link to={callToAction.route}>{callToAction.text}</Link>
+        </Button>
+      </CardContent>
+    </Card>
   );
 };
 
 const FeatureArrowIcon: React.FC = () => {
   return (
     <>
-      <IoIosArrowRoundUp className="text-green-600 md:hidden" size="28" />
-      <IoIosArrowRoundBack
-        className="hidden text-green-600 md:block"
-        size="28"
-      />
+      <IoIosArrowRoundUp className="text-primary md:hidden" size="28" />
+      <IoIosArrowRoundBack className="hidden text-primary md:block" size="28" />
     </>
   );
 };

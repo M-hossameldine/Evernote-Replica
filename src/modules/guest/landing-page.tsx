@@ -1,9 +1,11 @@
+import { Link } from 'react-router-dom';
+
 import { HeroSection } from './_components/hero-section';
 import { PricingPlans } from './_components/pricing-plans';
 import { ProductFeatures } from './_components/product-features';
 import { Footer } from './_components/footer-section';
 import { TestimonialSection } from './_components/testimonial-section';
-import { TextLink } from '@/components/shared/Links';
+import { Button } from '@/components/ui/button';
 import SimpleFeatureBlock from './_components/simple-feature-block';
 import { FeatureCarousel } from './_components/feature-carousel';
 
@@ -12,10 +14,6 @@ import TaskHeroImg from '@/modules/guest/_assets/images/task_hero_image@2x__en.p
 import { AuthMode } from '@/libs/consts/auth.consts';
 import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 import { ProductValuesData } from './_constants/product-values.consts';
-import {
-  FEATURE_CAROUSEL_SETTINGS,
-  TESTIMONIAL_CAROUSEL_SETTINGS,
-} from '@/modules/guest/_constants/carousel-settings.consts';
 
 import { IoIosArrowRoundForward } from 'react-icons/io';
 
@@ -42,7 +40,7 @@ const PublicHomePage: React.FC = () => {
                 authMode: AuthMode.LOGIN,
               }),
               className:
-                'font-semibold text-lg text-neutral-500 hover:text-green-450',
+                'font-semibold text-lg text-neutral-500 hover:text-primary-hover',
             },
           ]}
         />
@@ -71,21 +69,15 @@ const PublicHomePage: React.FC = () => {
           </ul>
 
           {/* Mobile Features carousel*/}
-          <ul className="block md:hidden">
-            <FeatureCarousel
-              settings={FEATURE_CAROUSEL_SETTINGS}
-              data={ProductValuesData}
-            />
-          </ul>
+          <div className="md:hidden">
+            <FeatureCarousel data={ProductValuesData} />
+          </div>
         </div>
       </div>
 
       {/* Testimonial Carousel */}
       <section className="bg-slate-50">
-        <TestimonialSection
-          className="wrapper py-16"
-          trackSettings={TESTIMONIAL_CAROUSEL_SETTINGS}
-        />
+        <TestimonialSection className="wrapper py-16" />
       </section>
 
       {/* Zigzag Feature Rows */}
@@ -102,16 +94,17 @@ const PublicHomePage: React.FC = () => {
             or boost workplace productivity, Evernote has the right plan for
             you.
           </p>
-          <TextLink
-            text="Compare Plans"
-            route=""
-            icon={{
-              Icon: IoIosArrowRoundForward,
-              iconStyle: 'mt-1 text-xl',
-            }}
-            className="jus mx-auto inline-flex w-auto items-center text-lg font-bold tracking-wider text-green-600 uppercase"
-            underline={false}
-          />
+          <Button
+            asChild
+            variant="link"
+            size="inline"
+            className="text-lg font-bold tracking-wider text-primary uppercase"
+          >
+            <Link to="">
+              Compare Plans
+              <IoIosArrowRoundForward className="mt-1 size-5" />
+            </Link>
+          </Button>
         </div>
         <PricingPlans className="flex flex-col items-start gap-8 md:flex-row md:gap-6 lg:gap-8" />
       </section>

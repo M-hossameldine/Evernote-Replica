@@ -1,4 +1,4 @@
-import { TextLink } from '@/components/shared/Links';
+import { Link } from 'react-router-dom';
 
 interface FooterColumnProps {
   title: string;
@@ -15,12 +15,9 @@ export const FooterColumn = (props: FooterColumnProps): React.ReactElement => {
       <ul className="flex flex-col items-start">
         {featuresData.map((feature, index) => (
           <li key={index + feature.text}>
-            <TextLink
-              className="mb-6 hover:text-green-600"
-              underline={false}
-              text={feature.text}
-              route={feature.route}
-            />
+            <Link to={feature.route} className="mb-6 block hover:text-primary">
+              {feature.text}
+            </Link>
           </li>
         ))}
       </ul>

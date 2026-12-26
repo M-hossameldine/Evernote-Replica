@@ -31,12 +31,12 @@ export const PricingPlans = (props: PricingPlansProps): React.ReactElement => {
               </span>
             </p>
           </div>
-          <div className="text-green-600">
+          <div className="text-primary">
             <BsArrowRightCircleFill
               size="28"
               className="block cursor-pointer sm:hidden"
             />
-            <div className="mt-5 hidden cursor-pointer rounded-full border-[3px] border-green-600 p-5 sm:block">
+            <div className="mt-5 hidden cursor-pointer rounded-full border-[3px] border-primary p-5 sm:block">
               <FiArrowRight size="42" />
             </div>
           </div>

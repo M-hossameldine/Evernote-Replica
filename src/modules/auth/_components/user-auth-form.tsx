@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
 import { Link, useNavigate, useMatch } from 'react-router-dom';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { z } from 'zod';
 
@@ -14,8 +13,10 @@ import {
 import { getFieldErrors } from '@/store/Apis/apiErrors';
 import type { ApiError } from '@/store/Apis/appApis.interfaces';
 
-import { TextLink } from '@/components/shared/Links';
-import { DefaultSpinner } from '@/components/shared/Loading';
+import { Button } from '@/components/ui/button';
+import { FieldError, FieldGroup } from '@/components/ui/field';
+import { Spinner } from '@/components/ui/spinner';
+import { AuthField } from './auth-field';
 
 import VerticalLogo from '@/assets/images/logo/vertical-logo.svg';
 
@@ -26,10 +27,8 @@ import { getErrorMessage } from '@/libs/consts/errors.consts';
 type LoginFormValues = z.infer<typeof loginValidationSchema>;
 type RegisterFormValues = z.infer<typeof registerValidationSchema>;
 
-const FORM_FIELDS = ['name', 'email', 'password'] as const;
-
-const inputClassName =
-  'w-full rounded-sm border border-gray-300 bg-white px-3 py-1 text-base leading-8 text-gray-700 shadow-even-1 outline-hidden transition-colors duration-200 ease-in-out focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200';
+const LOGIN_FIELDS = ['email', 'password'] as const;
+const REGISTER_FIELDS = ['name', ...LOGIN_FIELDS] as const;
 
 export const UserAuthForm: React.FC = () => {
   // Navigation
@@ -39,20 +38,19 @@ export const UserAuthForm: React.FC = () => {
   );
   const isLogin = !!loginRouteMatch;
 
-  // States
-  const [requestError, setRequestError] = useState<ApiError | null>(null);
-  const isEmailAlreadyUsed = isEmailAlreadyUsedError(requestError?.code);
-  const requestErrorMessage = requestError ? getErrorMessage(requestError) : '';
-
   // Form
-  const { control, handleSubmit } = useForm<
-    LoginFormValues | RegisterFormValues
-  >({
+  const {
+    control,
+    handleSubmit,
+    setError,
+    clearErrors,
+    formState: { errors },
+  } = useForm<LoginFormValues | RegisterFormValues>({
     resolver: zodResolver(
       isLogin ? loginValidationSchema : registerValidationSchema
     ),
     defaultValues: {
-      ...(isLogin ? {} : { name: '' }),
+      name: '', // not shown on login, where the schema drops it
       email: '',
       password: '',
     },
@@ -65,6 +63,42 @@ export const UserAuthForm: React.FC = () => {
 
   const isLoading = loginLoading || registerLoading;
 
+  /**
+   * Errors about a visible field go under it, anything else is shown as one
+   * message under the fields.
+   */
+  const showRequestError = (error: ApiError) => {
+    if (isEmailAlreadyUsedError(error.code)) {
+      setError(
+        'email',
+        { type: 'server', message: getErrorMessage(error) },
+        { shouldFocus: true }
+      );
+      return;
+    }
+
+    const fields = isLogin ? LOGIN_FIELDS : REGISTER_FIELDS;
+    const fieldErrors = getFieldErrors<(typeof REGISTER_FIELDS)[number]>(
+      error,
+      fields
+    );
+    const invalidFields = fields.filter(field => fieldErrors[field]);
+
+    if (invalidFields.length === 0) {
+      setError('root', { type: 'server', message: getErrorMessage(error) });
+      return;
+    }
+    invalidFields.forEach((field, index) =>
+      setError(
+        field,
+        { type: 'server', message: fieldErrors[field] },
+        { shouldFocus: index === 0 }
+      )
+    );
+  };
+
+  const clearRequestError = () => clearErrors('root');
+
   const submitHandler = async (
     values: LoginFormValues | RegisterFormValues
   ) => {
@@ -72,16 +106,7 @@ export const UserAuthForm: React.FC = () => {
       onSuccess: () => {
         navigate(ROUTING_CONFIGS.userHomePage.pathname());
       },
-      onError: (error: ApiError) => {
-        // Server-side validation errors go under their fields; anything
-        // else is shown as one message under the form.
-        const fieldErrors = getFieldErrors(error, FORM_FIELDS);
-        if (Object.keys(fieldErrors).length > 0) {
-          // TODO: Handle backend validation errors
-        } else {
-          setRequestError(error);
-        }
-      },
+      onError: showRequestError,
     };
 
     if ('name' in values) {
@@ -118,136 +143,78 @@ export const UserAuthForm: React.FC = () => {
           Remember everything important.
         </p>
 
-        {!isLogin && (
-          <Controller
-            name="name"
+        <FieldGroup className="mb-4 gap-4">
+          {!isLogin && (
+            <AuthField
+              control={control}
+              name="name"
+              label="Name"
+              type="text"
+              autoComplete="name"
+              onEdit={clearRequestError}
+            />
+          )}
+          <AuthField
             control={control}
-            render={({ field, fieldState }) => (
-              <div className="relative mb-4">
-                <input
-                  {...field}
-                  type="text"
-                  id="name"
-                  name="name"
-                  onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                    field.onChange(e);
-                    setRequestError(null);
-                  }}
-                  autoComplete="name"
-                  placeholder="Name"
-                  className={inputClassName}
-                />
-
-                {fieldState.error ? (
-                  <div className="mt-1 text-xs text-red-700">
-                    {fieldState.error.message}
-                  </div>
-                ) : null}
-              </div>
-            )}
+            name="email"
+            label="Email"
+            type="email"
+            autoComplete="email"
+            onEdit={clearRequestError}
           />
-        )}
+          <AuthField
+            control={control}
+            name="password"
+            label="Password"
+            type="password"
+            autoComplete={isLogin ? 'current-password' : 'new-password'}
+            onEdit={clearRequestError}
+          />
+        </FieldGroup>
 
-        <Controller
-          name="email"
-          control={control}
-          render={({ field, fieldState }) => (
-            <div className="relative mb-4">
-              <input
-                {...field}
-                value={field.value}
-                type="email"
-                id="email"
-                // name="email"
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                  field.onChange(e);
-                  setRequestError(null);
-                }}
-                autoComplete="email"
-                placeholder="Email"
-                className={inputClassName}
-              />
-
-              {fieldState?.error || isEmailAlreadyUsed ? (
-                <div className="mt-1 text-xs text-red-700">
-                  {fieldState?.error?.message ?? requestErrorMessage}
-                </div>
-              ) : null}
-            </div>
-          )}
-        />
-
-        <Controller
-          name="password"
-          control={control}
-          render={({ field, fieldState }) => (
-            <div className="relative mb-4">
-              <input
-                {...field}
-                name="password"
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
-                  field.onChange(e);
-                  setRequestError(null);
-                }}
-                type="password"
-                id="password"
-                autoComplete={isLogin ? 'current-password' : 'new-password'}
-                placeholder="Password"
-                className={inputClassName}
-              />
-
-              {fieldState.error ? (
-                <div className="mt-1 text-xs text-red-700">
-                  {fieldState.error.message}
-                </div>
-              ) : null}
-
-              {requestError && !isEmailAlreadyUsed && (
-                <div className="mt-1 text-xs text-red-700">
-                  {requestErrorMessage}
-                </div>
-              )}
-            </div>
-          )}
-        />
+        <FieldError className="-mt-3 mb-4 text-xs" errors={[errors.root]} />
 
         {/* Call to action */}
-        <button
+        <Button
           type={isLoading ? 'button' : 'submit'}
-          aria-label={'Form Submit'}
-          className="flex items-center justify-center rounded-sm border-0 bg-green-500 px-6 py-2 text-lg text-white hover:bg-green-600 focus:outline-hidden"
+          className="h-11 px-6 text-lg font-normal"
         >
           {!isLoading && (!isLogin ? 'Sign up' : 'Sign in')}
-          {isLoading && <DefaultSpinner borderColor="border-white" />}
-        </button>
+          {isLoading && <Spinner className="size-6" />}
+        </Button>
 
         {isLogin && (
-          <TextLink
-            route=""
-            text="Forgot Password?"
-            underline={false}
-            className="mx-auto mt-4 table text-sm text-green-600"
-          />
+          <Button
+            asChild
+            variant="link"
+            size="inline"
+            className="mx-auto mt-4 text-sm text-primary"
+          >
+            <Link to="">Forgot Password?</Link>
+          </Button>
         )}
 
         {/* Terms & Privacy */}
         {!isLogin && (
           <p className="mt-3 text-center text-xs text-gray-500">
-            By creating an account, you are agreeing to our
-            <button
-              aria-label={'Got to Terms of Service'}
-              className="text-green-600"
+            By creating an account, you are agreeing to our{' '}
+            <Button
+              type="button"
+              variant="link"
+              size="inline"
+              className="text-xs text-primary"
             >
               Terms of Service
-            </button>
+            </Button>{' '}
             and{' '}
-            <button
-              aria-label="Go to Privacy Policy"
-              className="text-green-600"
+            <Button
+              type="button"
+              variant="link"
+              size="inline"
+              className="text-xs text-primary"
             >
-              {' '}
               Privacy Policy
-            </button>
+            </Button>
           </p>
         )}
 
@@ -257,14 +224,16 @@ export const UserAuthForm: React.FC = () => {
             {isLogin ? "Don't have an account?" : 'Already have an account?'}
           </p>
 
-          <TextLink
-            text={isLogin ? 'Create account' : 'Sign in'}
-            route={ROUTING_CONFIGS.auth.pathname({
-              authMode: isLogin ? AuthMode.REGISTER : AuthMode.LOGIN,
-            })}
-            className="inline-flex text-base text-green-600"
-            underline={false}
-          />
+          <Button asChild variant="link" size="inline" className="text-primary">
+            <Link
+              to={ROUTING_CONFIGS.auth.pathname({
+                authMode: isLogin ? AuthMode.REGISTER : AuthMode.LOGIN,
+              })}
+              onClick={() => clearErrors()}
+            >
+              {isLogin ? 'Create account' : 'Sign in'}
+            </Link>
+          </Button>
         </div>
       </div>
     </form>

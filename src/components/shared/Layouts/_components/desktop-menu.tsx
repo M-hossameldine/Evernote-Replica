@@ -1,16 +1,15 @@
 import { Link } from 'react-router-dom';
 
-import { GhostLink } from '@/components/shared/Links';
+import { Button } from '@/components/ui/button';
 
-import { FaBars } from 'react-icons/fa';
+import { MobileMenu } from './mobile-menu';
+
 import HorizontalLogo from '@/assets/images/logo/horizontal-logo.svg';
 
 import { AuthMode } from '@/libs/consts/auth.consts';
 import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 
-type Props = { onShowMenu: () => void };
-
-export const DesktopMenu = (props: Props): React.ReactElement => {
+export const DesktopMenu = (): React.ReactElement => {
   return (
     <div className="container mx-auto flex max-w-300 items-center p-5">
       <Link
@@ -27,24 +26,20 @@ export const DesktopMenu = (props: Props): React.ReactElement => {
         <ul className="hidden items-center gap-3 lg:flex">
           <Link
             to={ROUTING_CONFIGS.auth.pathname({ authMode: AuthMode.LOGIN })}
-            className="text-lg font-semibold text-neutral-700 hover:text-green-600"
+            className="text-lg font-semibold text-neutral-700 hover:text-primary"
           >
             Log In
           </Link>
-          <GhostLink
-            text="Download"
-            route={ROUTING_CONFIGS.download.pathname()}
-            colors={{
-              textClr: 'text-green-550',
-              textHoverClr: 'text-green-450',
-              borderClr: 'border-green-550',
-              borderHoverClr: 'border-green-450',
-            }}
-          />
+          <Button
+            asChild
+            variant="brand-outline"
+            size="cta"
+            className="px-[4em] py-[0.5em] font-normal"
+          >
+            <Link to={ROUTING_CONFIGS.download.pathname()}>Download</Link>
+          </Button>
         </ul>
-        <button onClick={props.onShowMenu}>
-          <FaBars className="shrink-0 text-2xl lg:hidden" />
-        </button>
+        <MobileMenu className="-mr-1.5 lg:hidden" />
       </nav>
     </div>
   );

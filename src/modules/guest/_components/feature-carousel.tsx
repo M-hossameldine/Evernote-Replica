@@ -1,5 +1,4 @@
-import Slider from 'react-slick';
-
+import DefaultCarousel from './default-carousel';
 import SimpleFeatureBlock from './simple-feature-block';
 
 interface FeatureCarouselDataItem {
@@ -9,17 +8,17 @@ interface FeatureCarouselDataItem {
 
 type PropsType = {
   data: FeatureCarouselDataItem[];
-  settings: object;
 };
 
 export const FeatureCarousel = (props: PropsType): React.ReactElement => {
-  const { data, settings } = props;
+  const { data } = props;
 
   return (
-    <Slider {...settings}>
-      {data.map((feature, index) => (
+    <DefaultCarousel
+      label="Features"
+      slides={data.map(feature => (
         <SimpleFeatureBlock
-          key={index + feature.title}
+          key={feature.title}
           className="text-center"
           title={{
             text: feature.title,
@@ -28,7 +27,7 @@ export const FeatureCarousel = (props: PropsType): React.ReactElement => {
           description={{ text: feature.description }}
         />
       ))}
-    </Slider>
+    />
   );
 };
 

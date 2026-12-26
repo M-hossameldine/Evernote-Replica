@@ -2,7 +2,7 @@ import type { ApiError } from './appApis.interfaces';
 
 /**
  * Field errors from a backend `VALIDATION_ERROR`, keyed by body field path
- * (e.g. `{ email: 'Invalid email address' }`), ready for Formik `setErrors`.
+ * (e.g. `{ email: 'Invalid email address' }`), ready for a form library.
  * Only `fields` are kept, so errors for fields the form doesn't show fall back
  * to the general error message. Keeps the first message per field.
  */
