@@ -1,66 +1,62 @@
-import { useState } from 'react';
-import Slider from 'react-slick';
+import { cn } from '@/libs/utils/cn';
+import { useAutoplayCarousel } from '../_hooks/use-autoplay-carousel';
 
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+} from '@/components/ui/carousel';
 import TestimonialCard from '@/components/shared/Cards/TestimonialCard';
 
 import { TestimonialCarouselData } from '../_constants/testimonial-carousel.consts';
 
-// some logos are wider than others; cap them so the track looks balanced
+// some logos are wider than others; cap them so the row looks balanced
 const LOGO_MAX_WIDTH: Record<string, string> = {
   'Inc. Magazine': 'max-w-[5.6rem]',
   Forbes: 'max-w-28',
 };
 
-interface LogoCarouselProps {
-  className?: string;
-  trackSettings: object;
-  viewSettings?: object;
-}
-
-const LogoCarousel = (props: LogoCarouselProps): React.ReactElement => {
-  const { className, trackSettings } = props;
-  const [nav1, setNav1] = useState<Slider | null>(null);
-  const [nav2, setNav2] = useState<Slider | null>(null);
+/** The testimonials, with a row of logos that shows and picks the current one. */
+const LogoCarousel = (): React.ReactElement => {
+  const { carouselProps, selectedIndex, goToSlide } = useAutoplayCarousel();
 
   return (
-    <div className={className ? className : ''}>
-      {/* View Slider */}
-      <div className="mx-auto max-w-[925px] text-center">
-        <Slider asNavFor={nav2!} ref={slider1 => setNav1(slider1)}>
-          {TestimonialCarouselData.map((testimonial, index) => (
-            <TestimonialCard
-              key={index + testimonial.reviewer}
-              review={testimonial.review}
-              reviewer={testimonial.reviewer}
-              logo={testimonial.logo}
-              altText={testimonial.altText}
+    <Carousel {...carouselProps} aria-label="Testimonials">
+      <div className="mx-auto max-w-[925px]">
+        <CarouselContent>
+          {TestimonialCarouselData.map(testimonial => (
+            <CarouselItem key={testimonial.reviewer}>
+              <TestimonialCard {...testimonial} />
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+      </div>
+
+      {/* Logo row */}
+      <div className="mt-12 grid grid-cols-6 items-center">
+        {TestimonialCarouselData.map((testimonial, index) => (
+          <button
+            key={testimonial.reviewer}
+            type="button"
+            aria-current={index === selectedIndex}
+            onClick={() => goToSlide(index)}
+            className={cn(
+              'mx-auto w-full max-w-[150px] px-[1vw] transition-opacity duration-100 ease-out',
+              index === selectedIndex ? 'opacity-100' : 'opacity-25'
+            )}
+          >
+            <img
+              className={cn(
+                'mx-auto block w-full',
+                LOGO_MAX_WIDTH[testimonial.altText]
+              )}
+              src={testimonial.logo}
+              alt={testimonial.altText}
             />
-          ))}
-        </Slider>
+          </button>
+        ))}
       </div>
-      {/* Logo Track Slider */}
-      {/* .slick-* elements are rendered by react-slick, so they're styled from here */}
-      <div className="mt-12 [&_.slick-slide]:opacity-25 [&_.slick-slide]:transition-all [&_.slick-slide]:duration-100 [&_.slick-slide]:ease-out [&_.slick-slide.slick-active.slick-current]:opacity-100 [&_.slick-track]:flex! [&_.slick-track]:items-center!">
-        <Slider
-          asNavFor={nav1!}
-          ref={slider2 => setNav2(slider2)}
-          {...trackSettings}
-        >
-          {TestimonialCarouselData.map((testimonial, index) => (
-            <div
-              key={index + testimonial.altText}
-              className={`logo mx-auto block! max-h-full w-full max-w-[150px] cursor-pointer px-[1vw]`}
-            >
-              <img
-                className={`mx-auto block w-full ${LOGO_MAX_WIDTH[testimonial.altText] ?? ''}`}
-                src={testimonial.logo}
-                alt={testimonial.altText}
-              />
-            </div>
-          ))}
-        </Slider>
-      </div>
-    </div>
+    </Carousel>
   );
 };
 

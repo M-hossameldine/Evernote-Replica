@@ -1,6 +1,5 @@
 import { FaQuoteLeft } from 'react-icons/fa';
 
-// logo and altText are passed only if this card is part of the default carousel
 interface TestimonialCardProps {
   review: string;
   reviewer: string;
@@ -16,9 +15,8 @@ const TestimonialCard = (props: TestimonialCardProps): React.ReactElement => {
       <p className="mb-[1.8em]">&ldquo;{review}&ldquo;</p>
       <p>— {reviewer}</p>
 
-      {/* logo img will be rendered in moble screen only */}
       <img
-        className="mx-auto mt-12 block max-h-[1.8rem] sm:hidden"
+        className="mx-auto mt-12 block max-h-[1.8rem]"
         src={logo}
         alt={altText}
       />

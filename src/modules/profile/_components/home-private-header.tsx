@@ -26,7 +26,7 @@ export const HomePrivateHeader: React.FC = () => {
           className="h-7 gap-1 px-2 font-normal text-neutral-800"
         >
           <RiHomeGearFill className="size-5" />
-          <span className="hidden text-sm md:block">Customize</span>
+          <span className="sr-only text-sm md:not-sr-only">Customize</span>
         </Button>
       </nav>
     </header>

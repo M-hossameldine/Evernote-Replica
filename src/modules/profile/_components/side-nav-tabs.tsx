@@ -6,6 +6,7 @@ import {
   useTrashNotes,
 } from '@/modules/notes/_hooks/use-notes';
 
+import { TooltipProvider } from '@/components/ui/tooltip';
 import SideNavTab from './side-nav-tab';
 
 import { SidebarConfigs } from '@/libs/consts/sidebar-configs.consts';
@@ -31,16 +32,18 @@ export const SideNavTabs: React.FC = () => {
   }, [firstNoteId, firstTrashNoteId]);
 
   return (
-    <ul className="flex flex-col">
-      {sidebarRoutes.map(route => (
-        <SideNavTab
-          key={route.title}
-          tab={route}
-          onClick={() => navigate(route.path)}
-          isActive={isActiveTab(route.id)}
-        />
-      ))}
-    </ul>
+    <TooltipProvider>
+      <ul className="flex flex-col">
+        {sidebarRoutes.map(route => (
+          <SideNavTab
+            key={route.title}
+            tab={route}
+            onClick={() => navigate(route.path)}
+            isActive={isActiveTab(route.id)}
+          />
+        ))}
+      </ul>
+    </TooltipProvider>
   );
 };
 

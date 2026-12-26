@@ -14,10 +14,6 @@ import TaskHeroImg from '@/modules/guest/_assets/images/task_hero_image@2x__en.p
 import { AuthMode } from '@/libs/consts/auth.consts';
 import { ROUTING_CONFIGS } from '@/libs/consts/routing.consts';
 import { ProductValuesData } from './_constants/product-values.consts';
-import {
-  FEATURE_CAROUSEL_SETTINGS,
-  TESTIMONIAL_CAROUSEL_SETTINGS,
-} from '@/modules/guest/_constants/carousel-settings.consts';
 
 import { IoIosArrowRoundForward } from 'react-icons/io';
 
@@ -73,21 +69,15 @@ const PublicHomePage: React.FC = () => {
           </ul>
 
           {/* Mobile Features carousel*/}
-          <ul className="block md:hidden">
-            <FeatureCarousel
-              settings={FEATURE_CAROUSEL_SETTINGS}
-              data={ProductValuesData}
-            />
-          </ul>
+          <div className="md:hidden">
+            <FeatureCarousel data={ProductValuesData} />
+          </div>
         </div>
       </div>
 
       {/* Testimonial Carousel */}
       <section className="bg-slate-50">
-        <TestimonialSection
-          className="wrapper py-16"
-          trackSettings={TESTIMONIAL_CAROUSEL_SETTINGS}
-        />
+        <TestimonialSection className="wrapper py-16" />
       </section>
 
       {/* Zigzag Feature Rows */}
