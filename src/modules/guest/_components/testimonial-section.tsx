@@ -1,6 +1,6 @@
 import DefaultCarousel from './default-carousel';
 import LogoCarousel from './logo-carousel';
-import TestimonialCard from '@/components/shared/Cards/TestimonialCard';
+import TestimonialCard from '@/modules/guest/_components/testimonial-card';
 
 import { TestimonialCarouselData } from '../_constants/testimonial-carousel.consts';
 
